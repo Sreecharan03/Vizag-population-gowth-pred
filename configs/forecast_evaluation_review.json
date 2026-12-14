@@ -1,0 +1,108 @@
+{
+  "contract_version": "forecast-review-2.0.0",
+  "status": "draft_requires_scientific_decisions",
+  "created": "2026-12-13",
+  "modal": {"profile": "sankar132095", "environment": "main", "python": "3.12"},
+  "execution": {"b2_read": false, "b2_write": false, "weights_download": false, "model_fit": false, "publish": false},
+  "target": {
+    "construct": "dynamic_world_seasonal_modal_built_class_fraction_change",
+    "built_class": 6,
+    "threshold_numerator": 1,
+    "threshold_denominator": 10,
+    "horizon_years": 2,
+    "physical_truth_validated": false,
+    "negative_changes_retained": true,
+    "replace_existing_labels": false
+  },
+  "timing": {
+    "window_start_month_day": "01-01",
+    "cutoff_exclusive_month_day": "04-01",
+    "timezone": "UTC",
+    "claim": "retrospective_acquisition_time_only",
+    "historical_publication_time_verified": false,
+    "endpoint_predictors_allowed": false
+  },
+  "cohort": {
+    "unit": "grid_id_start_epoch_end_epoch",
+    "grid_m": 500,
+    "crs": "EPSG:32644",
+    "issued_uses_start_evidence_only": true,
+    "endpoint_support_used_for_scoring_only": true,
+    "all_epoch_intersection_allowed": false,
+    "existing_start_support_minimum": 0.5,
+    "existing_start_built_maximum_exclusive": 0.9,
+    "existing_start_water_maximum_exclusive": 0.5,
+    "all_candidate_rows_retained": true,
+    "unscorable_is_negative": false,
+    "model_comparison": "common_start_eligible_cohort_with_abstention_and_coverage_report"
+  },
+  "periods": [
+    {"start": 2018, "end": 2020, "role": "training_internal_spatial_validation", "unexposed": false},
+    {"start": 2020, "end": 2022, "role": "forward_development_stress_test", "unexposed": false},
+    {"start": 2022, "end": 2024, "role": "exposed_diagnostic_archive", "unexposed": false}
+  ],
+  "spatial": {
+    "block_size_m": 2000,
+    "folds": 5,
+    "cell_dates_grouped": true,
+    "minimum_nominal_gap_m": 500,
+    "strict_patch_footprint_nonoverlap_required": true,
+    "context_side_m": 1280,
+    "context_extension_per_cell_side_m": 390,
+    "context_aware_fold_memberships_verified": false,
+    "prediction_bootstrap_is_heldout_fitting": false
+  },
+  "feature_arms": [
+    {"id": "A", "description": "five_start_year_satellite_means_logistic_and_constant_references", "status": "existing_reference_not_automatically_retrained"},
+    {"id": "B", "description": "predeclared_compact_start_state_and_spatial_features", "status": "specification_pending_not_an_implicit_predictor_addition"},
+    {"id": "C", "description": "frozen_clay_core_context_embeddings_and_regularized_head", "status": "real_image_acceptance_and_execution_pending"},
+    {"id": "D", "description": "B_plus_C_only_if_C_has_reproducible_incremental_signal", "status": "conditional_not_authorized"}
+  ],
+  "feature_exclusions": ["endpoint_imagery", "endpoint_support_as_predictor", "same_year_dec31_osm", "worldpop_r2025a_as_historically_available", "same_year_full_annual_embeddings_after_cutoff"],
+  "selection": {
+    "primary_metric": "average_precision",
+    "development_only": true,
+    "benchmark_tuning_allowed": false,
+    "hyperparameter_search_plan": null,
+    "operational_review_capacity_fraction": null,
+    "minimum_operational_precision": null,
+    "new_probability_cutoff": null,
+    "metrics_required": ["average_precision", "prevalence", "precision", "recall", "confusion_counts", "brier", "calibration", "issued_count", "scorable_count", "abstention_count", "paired_spatial_uncertainty"],
+    "paired_uncertainty_block_scales_m": [2000, 5000],
+    "success_rule": "no_promotion_without_prespecified_utility_and_uncertainty_gate"
+  },
+  "reference_validation": {
+    "protocol": "docs/reference-label-validation-protocol.md",
+    "diagnostic_cases_are_probability_sample": false,
+    "proposed_feasibility_units": 60,
+    "strata": "three_periods_times_proxy_growth_non_growth",
+    "units_per_stratum_proposed": 10,
+    "source_dates_resolution_rights_verified": false,
+    "annotators_assigned": false,
+    "llm_is_independent_reference": false,
+    "sampling_executed": false
+  },
+  "joint_support_evidence": {
+    "path": "results/scientific_design_review/clay-design-1.0.0/joint-support-completion-attempt-1.json",
+    "sha256": "8ef968b2435e85f29a42e4787c79b7a99a944d78a1db085a2403f71198ea687a",
+    "decoded_records": 276,
+    "count_determined_validity_records": 12,
+    "count_determined_is_redecoded": false,
+    "citywide_quality_established": false
+  },
+  "open_decisions": [
+    {"id": "claim_scope", "status": "unresolved", "recommendation": "exploratory_proxy_forecasting_until_independent_reference_exists"},
+    {"id": "confirmatory_evaluation", "status": "unresolved", "recommendation": "new_untouched_time_or_region_required_for_confirmatory_improvement"},
+    {"id": "reference_feasibility", "status": "unresolved", "recommendation": "verify_dated_licensed_reference_and_qualified_review_before_sampling"},
+    {"id": "operating_requirement", "status": "unresolved", "recommendation": "choose_review_capacity_or_precision_floor_before_threshold_selection"},
+    {"id": "image_context_and_tuning", "status": "unresolved", "recommendation": "complete_real_image_acceptance_and_exact_small_head_search_before_fitting"}
+  ],
+  "completion": {
+    "definition": "reproducible_measured_research_pipeline_and_honest_demo_not_guaranteed_accuracy",
+    "trained_redesign_completed": false,
+    "deployment_approved": false,
+    "forecast_2030_validated": false,
+    "existing_baseline_preserved": true,
+    "exposed_benchmark_preserved": true
+  }
+}

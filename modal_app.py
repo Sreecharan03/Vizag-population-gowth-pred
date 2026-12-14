@@ -6101,9 +6101,406 @@ def fetch_phase5_dynamic_world_review_images() -> dict:
     return {"status": "review_images_fetched", "images": payloads, "b2_writes": 0}
 
 
+@app.function(secrets=[b2_secret], timeout=1200, cpu=2.0, memory=8192,
+              max_containers=1, retries=0)
+def run_phase6(action: str = "preflight") -> dict:
+    """Bounded Phase 6 table work; no local processing or model training."""
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets import phase6_job
+    from src.utils.io import load_config
+    b2, config = load_config("b2"), load_config("dataset_assembly")
+    label = load_config("label")
+    if not label.get("primary_threshold_confirmed") or label["primary_threshold_pct"] != 10:
+        raise RuntimeError("Approved Phase 5 ten-point gate is required")
+    client = boto3.client("s3", endpoint_url=b2["endpoint_url"],
+                          aws_access_key_id=os.environ["B2_KEY_ID"],
+                          aws_secret_access_key=os.environ["B2_APPLICATION_KEY"],
+                          config=Config(connect_timeout=20, read_timeout=90,
+                                        retries={"total_max_attempts": 1}))
+    from src.storage.archive_publish import reject_non_archive_api
+    client.meta.events.register("before-parameter-build.s3", reject_non_archive_api)
+    if action == "preflight":
+        return phase6_job.preflight(client, b2["bucket"], config)
+    if action == "plan":
+        return phase6_job.build(client, b2["bucket"], config, publish=False)
+    if action == "review":
+        return phase6_job.review(client, b2["bucket"], config)
+    if action == "build":
+        import uuid
+        ledger = modal.Dict.from_name(config["reservation_name"], create_if_missing=True)
+        run_id, key = uuid.uuid4().hex, config["reservation_key"]
+        if not ledger.put(key, {"status": "reserved", "run_id": run_id}, skip_if_exists=True):
+            raise RuntimeError("Phase 6 reservation exists; inspect before any retry")
+        def checkpoint(state):
+            ledger[key] = {"run_id": run_id, **state}
+        try:
+            result = phase6_job.build(client, b2["bucket"], config, publish=True, checkpoint=checkpoint)
+            checkpoint({"status": "complete", "result": result})
+            return result
+        except Exception as exc:
+            state = ledger.get(key) or {}
+            checkpoint({**state, "status": "failed", "error": str(exc)})
+            raise
+    raise ValueError(f"Unknown Phase 6 action: {action}")
+
+
+@app.function(secrets=[b2_secret], timeout=1200, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def run_phase7_baseline(action: str = "preflight") -> dict:
+    """Part 7.2 only; cooperative one-shot training, no automatic retries."""
+    import os
+    import uuid
+    import boto3
+    from botocore.config import Config
+    from threadpoolctl import threadpool_limits
+    from src.models import logistic_baseline
+    from src.storage.guard import check_budget
+    from src.utils.io import load_config
+    if action not in {"preflight", "build", "review"}:
+        raise ValueError("Unsupported Part 7.2 action")
+    b2, config = load_config("b2"), load_config("baseline_training")
+    assembly_config, model_config = load_config("dataset_assembly"), load_config("model")
+    logistic_baseline.approved_protocol(config, model_config)
+    check_budget(config["maximum_source_bytes"] + config["maximum_output_bytes"])
+    client = boto3.client("s3", endpoint_url=b2["endpoint_url"],
+                          aws_access_key_id=os.environ["B2_KEY_ID"],
+                          aws_secret_access_key=os.environ["B2_APPLICATION_KEY"],
+                          config=Config(connect_timeout=20, read_timeout=90,
+                                        retries={"total_max_attempts": 1}))
+    def protect_api(model, params, **kwargs):
+        if params.get("Bucket") != b2["bucket"]:
+            raise RuntimeError("Part 7.2 refused another bucket")
+        if model.name in {"ListObjectVersions", "HeadObject", "GetObject"}:
+            return
+        if (action == "build" and model.name == "PutObject"
+                and params.get("Key") in {*config["outputs"].values(), config["manifest_key"]}):
+            return
+        raise RuntimeError(f"Part 7.2 refused API: {model.name}")
+    client.meta.events.register("before-parameter-build.s3", protect_api)
+    if action == "preflight":
+        return logistic_baseline.preflight(client, b2["bucket"], config, assembly_config, model_config)
+    if action == "review":
+        return logistic_baseline.review_published(client, b2["bucket"], config, assembly_config, model_config)
+    ledger = modal.Dict.from_name(config["reservation_name"], create_if_missing=True)
+    run_id, key = uuid.uuid4().hex, config["reservation_key"]
+    if not ledger.put(key, {"status": "reserved", "run_id": run_id}, skip_if_exists=True):
+        raise RuntimeError("Part 7.2 reservation already exists: inspect, do not retry/refit")
+    def checkpoint(state):
+        previous = ledger.get(key) or {}
+        ledger[key] = {**previous, **state, "run_id": run_id}
+        print("PHASE7_CHECKPOINT=" + __import__("json").dumps(state, sort_keys=True), flush=True)
+    try:
+        with threadpool_limits(limits=2):
+            result = logistic_baseline.build(client, b2["bucket"], config, assembly_config,
+                                             model_config, checkpoint=checkpoint)
+        checkpoint({"status": "complete", "result": result})
+        return result
+    except Exception as exc:
+        checkpoint({"status": "failed", "error_type": type(exc).__name__, "error": str(exc)})
+        raise
+
+
+@app.function(secrets=[b2_secret], timeout=600, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def audit_scientific_design_read_only() -> dict:
+    """Approved small-table audit only; no fitting, threshold search or B2 writes."""
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.scientific_design_audit import assert_read_only_policy, reject_mutating_api, run
+    from src.storage.guard import check_budget
+    from src.utils.io import load_config
+    config, b2 = load_config("scientific_design_audit"), load_config("b2")
+    assert_read_only_policy(config)
+    check_budget(config["maximum_source_bytes"] + config["maximum_receipt_bytes"])
+    client = boto3.client("s3", endpoint_url=b2["endpoint_url"],
+                          aws_access_key_id=os.environ["B2_KEY_ID"],
+                          aws_secret_access_key=os.environ["B2_APPLICATION_KEY"],
+                          config=Config(connect_timeout=20, read_timeout=90,
+                                        retries={"total_max_attempts": 1}))
+    def readonly_api(model, params, **kwargs):
+        if params.get("Bucket") != b2["bucket"]:
+            raise PermissionError("Audit refused another bucket")
+        reject_mutating_api(model)
+    client.meta.events.register("before-parameter-build.s3", readonly_api)
+    return run(client, b2["bucket"], config, load_config("dataset_assembly"), load_config("label"))
+
+
+@app.function(secrets=[b2_secret], timeout=600, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def audit_sentinel_cell_evidence() -> dict:
+    """Approved four-object descriptive audit; no model fit or B2 publication."""
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.sentinel_evidence_audit import validate_policy, make_api_guard, run
+    from src.storage.guard import check_budget
+    from src.utils.io import load_config
+    config, b2 = load_config("sentinel_evidence_audit"), load_config("b2")
+    validate_policy(config)
+    check_budget(config["maximum_source_bytes"] + config["maximum_receipt_bytes"])
+    client = boto3.client("s3", endpoint_url=b2["endpoint_url"],
+                          aws_access_key_id=os.environ["B2_KEY_ID"],
+                          aws_secret_access_key=os.environ["B2_APPLICATION_KEY"],
+                          config=Config(connect_timeout=20, read_timeout=90,
+                                        retries={"total_max_attempts": 1}))
+    client.meta.events.register("before-parameter-build.s3", make_api_guard(b2["bucket"], config))
+    return run(client, b2["bucket"], config, load_config("label"))
+
+
+@app.function(secrets=[b2_secret], timeout=600, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def plan_sentinel_image_review(prior_sources: dict, historical: dict) -> dict:
+    """Approved nine-payload metadata plan; raster GET and publication forbidden."""
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.sentinel_image_review import validate_policy, make_guard, run
+    from src.storage.guard import check_budget
+    from src.utils.io import load_config
+    config, b2 = load_config('sentinel_image_review'), load_config('b2')
+    sources = {**prior_sources, 'grid': load_config('dataset_assembly')['sources']['grid']}
+    validate_policy(config, sources)
+    check_budget(config['maximum_source_bytes'] + config['maximum_receipt_bytes'])
+    client = boto3.client('s3', endpoint_url=b2['endpoint_url'],
+        aws_access_key_id=os.environ['B2_KEY_ID'], aws_secret_access_key=os.environ['B2_APPLICATION_KEY'],
+        config=Config(connect_timeout=20, read_timeout=90, retries={'total_max_attempts': 1}))
+    client.meta.events.register('before-parameter-build.s3', make_guard(b2['bucket'], config, sources))
+    return run(client, b2['bucket'], config, sources, load_config('sentinel_evidence_audit'),
+               load_config('label'), historical)
+
+
+@app.function(secrets=[b2_secret], timeout=1200, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def render_sentinel_review_patches(plan: dict, preflight: dict) -> dict:
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.sentinel_patch_review import execute
+    from src.storage.guard import check_budget
+    from src.utils.io import load_config
+    config, b2 = load_config('sentinel_patch_review'), load_config('b2')
+    check_budget(config['maximum_source_bytes']+config['maximum_output_bytes'])
+    client = boto3.client('s3',endpoint_url=b2['endpoint_url'],
+        aws_access_key_id=os.environ['B2_KEY_ID'],aws_secret_access_key=os.environ['B2_APPLICATION_KEY'],
+        config=Config(connect_timeout=20,read_timeout=90,retries={'total_max_attempts':1}))
+    return execute(client,b2['bucket'],plan,preflight,config)
+
+
+@app.function(secrets=[b2_secret], timeout=600, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def preflight_sentinel_tiles(plan: dict) -> dict:
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.sentinel_tile_preflight import run
+    from src.storage.guard import check_budget
+    from src.utils.io import load_config
+    config,b2=load_config('sentinel_tile_preflight'),load_config('b2')
+    check_budget(config['maximum_source_bytes']+config['maximum_receipt_bytes'])
+    client=boto3.client('s3',endpoint_url=b2['endpoint_url'],
+        aws_access_key_id=os.environ['B2_KEY_ID'],aws_secret_access_key=os.environ['B2_APPLICATION_KEY'],
+        config=Config(connect_timeout=20,read_timeout=90,retries={'total_max_attempts':1}))
+    return run(client,b2['bucket'],plan,config)
+
+
+@app.function(secrets=[b2_secret], timeout=600, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def preflight_individual_sentinel_dates(plan: dict) -> dict:
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.sentinel_individual_review import discover
+    from src.utils.io import load_config
+    config,b2=load_config('sentinel_individual_review'),load_config('b2')
+    client=boto3.client('s3',endpoint_url=b2['endpoint_url'],
+        aws_access_key_id=os.environ['B2_KEY_ID'],aws_secret_access_key=os.environ['B2_APPLICATION_KEY'],
+        config=Config(connect_timeout=20,read_timeout=90,retries={'total_max_attempts':1}))
+    return discover(client,b2['bucket'],plan,config)
+
+
+@app.function(secrets=[b2_secret], timeout=1800, cpu=2.0, memory=4096,
+              max_containers=1, retries=0)
+def render_individual_sentinel_dates(preflight: dict) -> dict:
+    import os
+    import boto3
+    from botocore.config import Config
+    from src.datasets.sentinel_individual_panels import execute
+    from src.utils.io import load_config
+    config,b2=load_config('sentinel_individual_panels'),load_config('b2')
+    client=boto3.client('s3',endpoint_url=b2['endpoint_url'],
+        aws_access_key_id=os.environ['B2_KEY_ID'],aws_secret_access_key=os.environ['B2_APPLICATION_KEY'],
+        config=Config(connect_timeout=20,read_timeout=90,retries={'total_max_attempts':1}))
+    return execute(client,b2['bucket'],preflight,config,load_config('preprocessing')['mask'])
+
+
 @app.local_entrypoint()
 def main(action: str = "verify") -> None:
     """Dispatch a local control-plane command to a remote Modal function."""
+    if action == 'sentinel-individual-panels':
+        import json
+        import hashlib
+        from src.utils.io import find_repo_root,load_config
+        from src.utils.review_receipt import write_receipt,write_panel_bundle
+        root,config=find_repo_root(),load_config('sentinel_individual_panels')
+        target=(root/config['output_directory']).resolve()
+        if not target.is_relative_to(root.resolve()) or target.exists():
+            raise FileExistsError('Unsafe/existing individual-date output')
+        raw=(root/config['preflight']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=config['preflight_sha256']:
+            raise ValueError('Individual-date preflight receipt changed')
+        result=render_individual_sentinel_dates.remote(json.loads(raw))
+        if 'failure' in result:
+            write_receipt(target/'failure-receipt.json',result['failure'],config['maximum_receipt_bytes'])
+            raise RuntimeError('Individual-date review failed; failure receipt preserved')
+        write_panel_bundle(target,result,config)
+        print({k:result['receipt'][k] for k in ('status','source_bytes_read','range_requests','output_image_bytes')},flush=True)
+        return
+    if action == 'sentinel-individual-preflight':
+        import json
+        import hashlib
+        from src.utils.io import find_repo_root,load_config
+        from src.utils.review_receipt import receipt_target,write_receipt
+        root,config=find_repo_root(),load_config('sentinel_individual_review')
+        target=receipt_target(root,config)
+        raw=(root/config['plan']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=config['plan_sha256']:
+            raise ValueError('Frozen review plan changed')
+        result=preflight_individual_sentinel_dates.remote(json.loads(raw))
+        write_receipt(target,result,config['maximum_receipt_bytes'])
+        print({k:result.get(k) for k in ('status','total_payload_bytes_read','aligned_block_bytes','aligned_block_requests','error')},flush=True)
+        if result['status']!='tile_preflight_complete_no_pixel_decode':
+            raise RuntimeError('Individual-date preflight failed; receipt preserved')
+        return
+    if action == 'sentinel-tile-preflight':
+        import json
+        import hashlib
+        from src.utils.io import find_repo_root,load_config
+        from src.utils.review_receipt import receipt_target,write_receipt
+        config=load_config('sentinel_tile_preflight')
+        patch=load_config('sentinel_patch_review')
+        root=find_repo_root()
+        target=receipt_target(root,config)
+        raw=(root/patch['plan']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=patch['plan_sha256']: raise ValueError('Planning receipt changed')
+        result=preflight_sentinel_tiles.remote(json.loads(raw))
+        write_receipt(target,result,config['maximum_receipt_bytes'])
+        print({k:v for k,v in result.items() if k in ('status','source_bytes_read','required_compressed_tile_bytes','aligned_block_bytes','aligned_block_requests','error')},flush=True)
+        if result['status']=='tile_preflight_failed': raise RuntimeError('Tile preflight failed; see preserved JSON receipt')
+        return
+    if action == 'sentinel-review-patches':
+        import json
+        import hashlib
+        from src.utils.io import find_repo_root, load_config
+        from src.utils.review_receipt import write_panel_bundle, write_receipt
+        config, root = load_config('sentinel_patch_review'),find_repo_root()
+        if config.get('execution_approved') is not True: raise PermissionError('Unapproved patch review')
+        target = (root/config['output_directory']).resolve()
+        if not target.is_relative_to(root) or target.exists():
+            raise FileExistsError('Output directory exists/unsafe; refusing remote execution')
+        raw = (root/config['plan']).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != config['plan_sha256']: raise ValueError('Planning receipt changed')
+        preflight_raw=(root/config['tile_preflight']).read_bytes()
+        if hashlib.sha256(preflight_raw).hexdigest()!=config['tile_preflight_sha256']:
+            raise ValueError('Tile preflight receipt changed')
+        result = render_sentinel_review_patches.remote(json.loads(raw),json.loads(preflight_raw))
+        if 'failure' in result:
+            write_receipt(target/'failure-receipt.json',result['failure'],config['maximum_receipt_bytes'])
+            raise RuntimeError('Patch review stopped; plain JSON failure receipt preserved')
+        write_panel_bundle(target,result,config)
+        print({k:result['receipt'][k] for k in ('status','source_bytes_read','range_requests','output_image_bytes','b2_writes','model_fits')},flush=True)
+        print(f'Review panels: {target}',flush=True)
+        return
+    if action == 'sentinel-image-review-plan':
+        from src.utils.io import find_repo_root, load_config
+        from src.utils.review_receipt import receipt_target, write_receipt, load_references
+        config, root = load_config('sentinel_image_review'), find_repo_root()
+        if config.get('execution_approved') is not True:
+            raise PermissionError('Review plan not approved')
+        target = receipt_target(root, config)
+        prior_sources, historical = load_references(root, config)
+        result = plan_sentinel_image_review.remote(prior_sources, historical)
+        write_receipt(target, result, config['maximum_receipt_bytes'])
+        print({key: result[key] for key in ('status', 'source_bytes_read', 'b2_writes', 'model_fits')}, flush=True)
+        print(f'Review planning receipt: {target}', flush=True)
+        return
+    if action == "sentinel-cell-evidence-audit":
+        import json
+        from src.utils.io import load_config, find_repo_root
+        config = load_config("sentinel_evidence_audit")
+        if config.get("execution_approved") is not True:
+            raise PermissionError("Audit execution not approved")
+        root = find_repo_root()
+        receipt = (root / config["receipt"]).resolve()
+        if not receipt.is_relative_to(root) or receipt.exists():
+            raise FileExistsError("Audit receipt unsafe or already exists; refusing remote execution")
+        result = audit_sentinel_cell_evidence.remote()
+        body = (json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+        if len(body) > config["maximum_receipt_bytes"]:
+            raise RuntimeError("Audit receipt cap exceeded")
+        receipt.parent.mkdir(parents=True, exist_ok=True)
+        with receipt.open("xb") as stream:
+            stream.write(body)
+        print({key: result[key] for key in ("status", "source_bytes_read", "b2_writes", "model_fits")}, flush=True)
+        print(f"Audit receipt: {receipt}", flush=True)
+        return
+    if action == "scientific-design-audit":
+        import json
+        from src.utils.io import load_config, resolve_path
+        config = load_config("scientific_design_audit")
+        directory = resolve_path("results") / "scientific_design_review" / "audit-1.0.0"
+        receipt = directory / "read-only-audit.json"
+        if receipt.exists():
+            raise FileExistsError("Audit receipt exists; refusing overwrite before remote execution")
+        result = audit_scientific_design_read_only.remote()
+        body = (json.dumps(result, indent=2, sort_keys=True, allow_nan=False) + "\n").encode()
+        if len(body) > config["maximum_receipt_bytes"]:
+            raise RuntimeError("Audit receipt cap exceeded")
+        directory.mkdir(parents=True, exist_ok=True)
+        with receipt.open("xb") as stream:
+            stream.write(body)
+        print(json.dumps({key: result[key] for key in (
+            "status", "source_bytes_read", "b2_writes", "model_fits", "scientific_gates")}, sort_keys=True), flush=True)
+        print(f"Audit receipt: {receipt}", flush=True)
+        return
+    if action in {"part7-baseline-preflight", "part7-baseline-build", "part7-baseline-review"}:
+        import json
+        from src.utils.io import resolve_path
+        directory = resolve_path("results") / "phase7" / "contract-7.2.0"
+        directory.mkdir(parents=True, exist_ok=True)
+        receipt = directory / f"{action}.json"
+        if receipt.exists():
+            raise FileExistsError(f"Part 7.2 receipt already exists: {receipt}")
+        if action == "part7-baseline-build":
+            prior = directory / "part7-baseline-preflight.json"
+            if not prior.exists() or json.loads(prior.read_text(encoding="utf-8")).get("status") != "phase7_baseline_preflight_passed":
+                raise RuntimeError("Passing Part 7.2 preflight receipt required before training")
+        result = run_phase7_baseline.remote(action.removeprefix("part7-baseline-"))
+        with receipt.open("x", encoding="utf-8") as stream:
+            json.dump(result, stream, indent=2, sort_keys=True, allow_nan=False)
+        print("PHASE7_BASELINE=" + json.dumps(result, sort_keys=True, allow_nan=False), flush=True)
+        return
+    if action.startswith("part6-"):
+        import json
+        from src.utils.io import resolve_path
+        directory = resolve_path("results") / "phase6" / "contract-6.0.0"
+        directory.mkdir(parents=True, exist_ok=True)
+        receipt = directory / f"{action}.json"
+        if receipt.exists():
+            raise FileExistsError(f"Receipt already exists: {receipt}")
+        if action == "part6-review" and (directory / "spatial_folds.png").exists():
+            raise FileExistsError("Phase 6 review map already exists; refusing overwrite")
+        result = run_phase6.remote(action.removeprefix("part6-"))
+        if "review_map_b64" in result:
+            import base64
+            with (directory / "spatial_folds.png").open("xb") as image_stream:
+                image_stream.write(base64.b64decode(result.pop("review_map_b64"), validate=True))
+        with receipt.open("x", encoding="utf-8") as stream:
+            json.dump(result, stream, indent=2, sort_keys=True, allow_nan=False)
+        print("PHASE6_RESULT=" + json.dumps(result, sort_keys=True, allow_nan=False), flush=True)
+        return
     if action == "verify":
         result = verify_remote_environment.remote()
         print(result)

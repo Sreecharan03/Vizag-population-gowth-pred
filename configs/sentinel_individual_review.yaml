@@ -1,0 +1,19 @@
+contract_version: review-1.4.0-individual-date
+execution_approved: true
+approval_basis: User approved completing the recommended individual-date check on 2026-12-07
+plan: results/scientific_design_review/review-1.2.0/image-review-plan.json
+plan_sha256: ec4327664cfc8d3e30c85f43bbb76c75c4a21027177b11bd341354d3058567fe
+receipt: results/scientific_design_review/review-1.4.0/individual-date-preflight.json
+maximum_receipt_bytes: 4194304
+maximum_source_bytes: 16777216
+maximum_requests: 4096
+range_block_bytes: 4096
+planned_range_block_bytes: 262144
+maximum_tag_bytes: 262144
+maximum_ifd_entries: 1024
+context_m: 120
+display_context_m: 100
+expected_sources: 48
+expected_cells: 12
+b2_writes_authorized: false
+model_fits_authorized: false

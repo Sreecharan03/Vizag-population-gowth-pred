@@ -85,7 +85,9 @@ def _put_and_verify(client, bucket, key, body, contract):
     response = client.put_object(
         Bucket=bucket, Key=key, Body=body,
         Metadata={"sha256": digest, "contract-version": contract},
-        ContentType=("application/geo+json" if key.endswith(".geojson") else
+        ContentType=("application/octet-stream" if key.endswith(".pkl") else
+                     "application/geo+json" if key.endswith(".geojson") else
+                     "application/vnd.apache.parquet" if key.endswith(".parquet") else
                      "image/png" if key.endswith(".png") else
                      "text/csv; charset=utf-8" if key.endswith(".csv") else
                      "application/json" if key.endswith(".json") else

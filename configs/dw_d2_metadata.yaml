@@ -1,0 +1,41 @@
+# User requested proceeding after the exact metadata-only proposal; 11 Dec 2026.
+contract_version: d2-metadata-monthly-1.1.0
+time_validation_policy: catalog_window_v1
+partition_mode: calendar_month
+execution_approved: true
+approval_basis: User requested doing the proposed work correctly after metadata-only scope was presented
+project: vizag-geoai-ee-20261112
+collection: GOOGLE/DYNAMICWORLD/V1
+epochs: [2020, 2022, 2024]
+tile: 44QQE
+maximum_value_attempts: 9
+candidate_limit: 8
+seasonal_limit: 128
+candidate_return_limit: 9
+seasonal_return_limit: 129
+maximum_returned_rows: 603
+maximum_output_bytes: 2097152
+maximum_receipt_bytes: 1048576
+runtime: modal
+python: '3.12'
+cpu: 2
+memory_mib: 4096
+timeout_seconds: 600
+connect_timeout_seconds: 15
+bootstrap_read_timeout_seconds: 45
+value_read_timeout_seconds: 120
+retries: 0
+pixels_authorized: false
+b2_authorized: false
+weights_authorized: false
+fits_authorized: false
+exports_authorized: false
+create_only: true
+output_directory: results/scientific_design_review/clay-design-1.0.0/d2-monthly-metadata-attempt-2
+references:
+  preflight:
+    path: results/scientific_design_review/review-1.4.0/individual-date-preflight.json
+    sha256: 26636575cb8986f4797e0b2eeb6e43e7f04efdc348e3f9b6d1e10bf965bea7d4
+  plan:
+    path: results/scientific_design_review/review-1.2.0/image-review-plan.json
+    sha256: ec4327664cfc8d3e30c85f43bbb76c75c4a21027177b11bd341354d3058567fe

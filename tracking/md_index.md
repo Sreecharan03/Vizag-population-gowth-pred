@@ -1,10 +1,61 @@
 # Markdown Files Index
 
+**14 December precision follow-up:**
+[Clay precision correction](../docs/clay-precision-correction.md) explains the
+confirmed import-time precision mutation, guarded production forward, unchanged
+pilot gates, bounded real-vector diagnosis and separate corrected-run namespace.
+This is engineering verification, not a measured accuracy improvement.
+
+**14 December client deliverable:**
+[12-page explanation PDF](../results/client_refinement_2026_12_14/Vizag_GeoAI_Feature_Refinements_and_Model_Plan.pdf)
+and [editable Word](../results/client_refinement_2026_12_14/Vizag_GeoAI_Feature_Refinements_and_Model_Plan.docx).
+Linear beginner guide with real image evidence, exact feature/model changes and
+failed batch gate distinguished from accepted pilot. Current failure supersedes
+older running status; no Clay predictive benefit has been measured.
+
+**Active 13 December:** [controlled Clay screen](../docs/clay-controlled-screen.md)
+contains delegated authority, frozen A/B/B_tree/C design, exact source workload,
+passed tests/metadata/lineage gates and live status. Original baseline and
+exposed benchmark are preserved; older no-training-approval notes are history.
+
+**13 December:** [2018 source proposal](../docs/clay-2018-source-admission-proposal.md)
+contains the completed saved inventory, exact proposed metadata limits and
+remaining gates after successful A1. No metadata live approval or training.
+
+**Latest — 7 December 2026:** [individual-date review](../docs/sentinel-individual-date-review.md)
+now contains the completed 36-panel inspection, immutable receipt identity,
+coverage limitations and next scientific gate. Regression: 617 passed on Modal.
+The composite checkpoint below is earlier history; training remains paused.
+
+**Current checkpoint — 7 December 2026:** corrected Modal image review and all
+12 diagnostic panels are complete. **602 tests passed** (two existing warnings);
+all 36 cell-year checks passed. The run read exactly **350,145,520 bytes** in
+1,339 requests, with zero B2 writes or model fits. TIFF-derived allowed-block
+planning and plain-JSON failure handling resolved the earlier execution failure.
+Four reversal cases remain scientifically unresolved; Phase 8 remains paused.
+Earlier failed-run/pending-review statements below are historical, superseded by
+the [completed findings and next scientific gate](../docs/sentinel-image-review-findings.md). No relabelling or Git
+publication occurred.
+
 Every `.md` file in the project, what it's for, and who should read it. Update this table whenever a
 markdown file is added, moved, or removed anywhere in the repo — not just under `tracking/`.
 
 | Path | Purpose | Audience |
 |---|---|---|
+| `docs/clay-2018-source-admission-proposal.md` | Historical16-object2018inventory, exact metadata-only proposed scope, gaps, gates and costs; no live authority | User and scientific implementers |
+| `docs/clay-real-image-pilot-proposal.md` | Staged metadata, real-image adapter and label-diagnosis scope after successful C1; explicit approval boundaries and unresolved budgets | User and scientific implementers |
+| `docs/clay-checkpoint-compatibility-proposal.md` | Separate source/environment and real-checkpoint compatibility scopes with pinned inputs, resources, costs and unresolved gates | User and implementers |
+| `docs/clay-compatibility-and-label-diagnosis.md` | Exact proposed Clay input/checkpoint/patch contract, label-diagnosis stages, validation/output schemas and unresolved execution gates | Implementers and scientific reviewers |
+| `docs/sentinel-individual-date-review.md` | Individual-scene/SCL source preflight, approved measured transfer, renderer tests and interpretation record | User and scientific reviewers |
+| `docs/forecast-refinement-contract.md` | Proposed cutoff/input/cohort/evaluation rules, label-review scope, evidence identities and remaining scientific decision; no execution | User and scientific implementers |
+| `docs/sentinel-image-review-proposal.md` | Approved metadata run, 12 selected cases, actual date comparisons, receipt and pending raster gate | User and image-review implementers |
+| `docs/sentinel-cell-evidence-audit-proposal.md` | Completed four-object, 1,125,075-byte Modal audit scope, provenance gates and findings | User and implementers |
+| `docs/sentinel-research-roadmap.md` | Current ordered scientific review using stored Sentinel/Dynamic World evidence, established findings and conditional model decisions | User and research implementers |
+| `docs/reference-imagery-source-discovery.md` | Official historical imagery routes checked; exact-AOI dates/rights remain unverified, catalogue-access limits and next metadata gate | Scientific reviewers and future sessions |
+| `docs/reference-label-validation-protocol.md` | Step 2 design: independent dated reference evidence, probability pilot, blinded interpretation, weighted uncertainty and execution gates; no imagery run | Scientific reviewers and future implementers |
+| `docs/scientific-design-review.md` | Reopened scientific review, approved read-only audit, provenance boundaries and gates before further training | User/scientific reviewers and future sessions |
+| `docs/phase-7.1-framework.md` | Shared trainer safeguards, synthetic test evidence and production hand-off boundary | Model developers/reviewers |
+| `docs/phase-7.2-baseline.md` | Approved six-fit workload, pinned B2 outputs, independent verification and adverse baseline findings | User/scientific reviewers and future sessions |
 | `plan.md` (repo root) | Static operating manual: full phase-by-phase spec, edge cases, tests, phase gates | Any LLM session; read after the `tracking/` files |
 | `tracking/tracking.md` | Hub/index — current status snapshot, links to every file below | Any LLM session; **read this FIRST** |
 | `tracking/overview.md` | Condensed project overview and phase list | Any LLM session, second read |

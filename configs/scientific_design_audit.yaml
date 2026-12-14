@@ -1,0 +1,40 @@
+contract_version: audit-1.0.0-read-only-tabular-review
+approval:
+  approved_date: "2026-12-03"
+  approved_text: "Approve this read-only audit"
+  execution_approved: true
+phase8_batch_authorized: false
+model_fits_authorized: false
+b2_writes_authorized: false
+maximum_source_bytes: 4773624
+maximum_receipt_bytes: 1048576
+phase6_manifest:
+  key: vizag-geoai/v2/manifests/dataset_assembly_manifest.contract-6.0.0.json
+  bytes: 38932
+  sha256: b5adc6cc84a1b5507af9e87d794482635bcd66e5e12a8769c0a08ddb4d9baba9
+  version_id: 4_z2250dbc1f968e033a7050713_f105ea3f11ca8cdb0_d20261202_m150653_c005_v0501050_t0011_u01796224013327
+baseline_manifest:
+  key: vizag-geoai/v2/manifests/baseline_training_manifest.contract-7.2.0.json
+  bytes: 11045
+  sha256: caa82594fa001cd66b056c1488bf0d7131d488e1bf88e3cb21e8041e5d0e2714
+  version_id: 4_z2250dbc1f968e033a7050713_f1045698591205e13_d20261202_m180318_c005_v0501034_t0032_u01796234598934
+phase6_source_roles: [features, feature_manifest, labels, label_manifest, osm_manifest]
+phase6_outputs:
+  training: E1_satellite_only/training.parquet
+  memberships: cv_memberships.parquet
+  cells: spatial_cells.parquet
+quantiles: [0.0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.0]
+threshold_distance_windows: [0.01, 0.02]
+reversal_magnitude: 0.10
+maximum_diagnostic_examples: 12
+high_absolute_spearman: 0.98
+cutoff_scenarios:
+  - name: march_end
+    month_day: "03-31"
+  - name: december_end
+    month_day: "12-31"
+satellite_observation_window: {start: "01-01", end: "03-31"}
+osm_observation_month_day: "12-31"
+worldpop_publication_year: 2025
+prior_pooled_spatial_cv_is_forward_chaining: false
+prior_holdout_already_viewed: true

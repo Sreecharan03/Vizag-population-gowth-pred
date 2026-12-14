@@ -1,10 +1,48 @@
 # Technical Architecture
 
+**11 December 2026 — decoder failure containment verified:** a native-safe
+reader returns EOF and latches transport failure rather than throwing a Python
+denial through the C callback; post-open/read checks prohibit partial success.
+The exact-range child retains all source/byte/request limits. A supervising
+Modal parent handles native crashes/timeouts without restarting the child;
+fsynced reservations preserve conservative transfer accounting. This path
+passed169 targeted tests and the approved24-window live probe. No trained-model
+switch, embedding production, label change or accuracy claim. See current
+docs/clay-real-image-pilot-proposal.md for pinned receipts and remaining gates.
+
+**10December2026 measured compatibility:** pinned standalone Clay Encoder
+passed strict real-checkpoint load and six synthetic L4 forwards (attempt4),
+with only the exact410 measured training-component keys ignored. No teacher/
+decoder construction or hidden requests. This validates the proposed encoder
+integration interface only; no production model switch, image/data execution
+permission, accuracy conclusion or label-policy change. Receipt identities
+and limits: docs/clay-checkpoint-compatibility-proposal.md current C1 section.
+
+**Proposed research adapter, 9 December 2026:** isolated frozen Clay encoder,
+native 128-pixel geographic patches and separate support/diagnostic outputs.
+No production pipeline replacement is adopted. Exact input/checkpoint/output
+contract and unresolved dependency/loading gates are in
+`docs/clay-compatibility-and-label-diagnosis.md`; execution remains blocked.
+
 **Read after [`tracking.md`](tracking.md) and [`overview.md`](overview.md).** Full detail is in
 [`../plan.md`](../plan.md) Sections 1 and 1A — this file summarizes it and tracks which architectural
 decisions have actually been locked in (as opposed to just specified in the plan).
 
 ## Storage tiers
+
+### Phase 6 dataset contract (2 December 2026)
+
+`src/features/leakage_check.py` audits explicit predictor provenance.
+`src/splitting/` implements fixed temporal transitions and contiguous whole-block spatial folds
+with a 500 m gap. `src/datasets/` assembles nested E1–E4 allowlists and handles bounded,
+version-pinned B2 publication/review. All compute/tests run on Modal Python 3.12 through
+`modal_app.py --action part6-*`; `configs/dataset_assembly.yaml` pins inputs and policy.
+The durable contract is `vizag-geoai/v2/derived/datasets/contract-6.0.0/`, with reports in
+`v2/results/phase6/contract-6.0.0/` and the completion manifest in `v2/manifests/`.
+Each experiment has 9,053 training and 4,504 holdout rows. Predictor, metadata and target
+columns are separate in the feature schema; no endpoint target evidence becomes a predictor.
+Reference-epoch checks do not establish historical publication-time availability; qualifications
+and the pending user gate are detailed in `docs/phase-6-completion.md`.
 
 > **v0.2.0 update (2026-11-04):** Modal replaces Lightning Studio as the compute plane. Backblaze B2 is
 > the only persistent runtime store. References below to Studio/Tier 2 describe the historical v0.1
@@ -111,6 +149,7 @@ Fill in as ADRs and irreversible design choices get made (e.g., Phase 3 Part 3.0
 
 | Decision | Phase/Part | Date | Notes |
 |---|---|---|---|
+| Isolate C1 from data and training; fail closed on unknown checkpoint groups | Clay redesign C1 implementation | 2026-12-09 | Reuse measured C0 base with code-only layers, explicit package-origin check, pinned schema, one bounded hash-verified transfer, weights_only=True and strict encoder loading. Unknown unused prefixes stop for review before inference; no unsafe pickle fallback. Reserve calls and save create-only receipts. Real transfer still requires approval; no new predictive architecture is adopted. |
 | Approve Phase 3 gate and per-index downstream exclusion, without rewriting data or promising accuracy | Phase 3 gate / Phase 4 planning | 2026-11-10 | User approved evidence then the specific flagged-value rule. Reuse nominal [-1,1] with existing 1e-6 tolerance; omit only flagged values from affected means, retain quality counts and NaN empties, never clip originals or silently drop cells. Confirm support policy after Part 4.2 coverage preflight; require dated contextual sources, validated labels, untouched temporal/spatial evaluation and horizon qualification before prediction claims. |
 | Native outlier maps and diagnostics are separate from display previews and human gate approval | Phase 3 gate review | 2026-11-10 | One sequential 2-CPU/4-GiB Python 3.12 worker hashes 28 version-pinned COGs, checks every native formula/mask and prior QC count, then renders four fixed-display figures. Flag maps preserve every native outlier, independent of overviews. Eight artifacts publish only after all epochs pass, manifest last, with persistent reservation and exact read-back. Original values remain untouched; all eligibility and Phase 3 gate choices remain explicit user decisions. |
 | Separate bounded evidence publisher; manifest last; preserve audit snapshots | Phase 3, Part 3.7 completion | 2026-11-10 | A new config freezes 16 original sources without changing `archive.yaml` or old reports. Source-based Python 3.12 worker refreshes production identities, holds a persistent atomic reservation, refuses any current/historical destination, uploads once with retries disabled, and verifies exact versions. Completion manifest records limitations and a pending Phase 3 gate. No raster copy or eviction was needed. |
