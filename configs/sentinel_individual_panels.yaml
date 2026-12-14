@@ -1,0 +1,15 @@
+contract_version: review-1.4.1-individual-date-panels
+# Exact measured transfer approved by the user on 2026-12-07.
+execution_approved: true
+approval_basis: Explicit approval of 1837790536 bytes, 7019 requests and 64 MiB create-only local output
+preflight: results/scientific_design_review/review-1.4.0/individual-date-preflight.json
+preflight_sha256: 26636575cb8986f4797e0b2eeb6e43e7f04efdc348e3f9b6d1e10bf965bea7d4
+output_directory: results/scientific_design_review/review-1.4.1
+maximum_source_bytes: 1837790536
+maximum_requests: 7019
+range_block_bytes: 262144
+maximum_receipt_bytes: 4194304
+maximum_output_bytes: 67108864
+expected_cells: 36
+b2_writes_authorized: false
+model_fits_authorized: false

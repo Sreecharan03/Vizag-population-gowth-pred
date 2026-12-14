@@ -1,0 +1,30 @@
+contract_version: review-1.2.0
+execution_approved: true
+approval_date: '2026-12-06'
+b2_writes_authorized: false
+model_fits_authorized: false
+maximum_source_bytes: 4203231
+maximum_receipt_bytes: 1048576
+maximum_metadata_bytes: 65536
+epochs: [2020, 2022, 2024]
+seed: review-1.2.0
+maximum_cells: 12
+reversal_count: 4
+growth_count: 2
+reversal_magnitude: 0.10
+stable_magnitude: 0.02
+match_fraction: 0.10
+match_support: 3
+near_threshold_distance: 0.01
+metric_crs: EPSG:32644
+expected_scenes_per_epoch: 8
+receipt: results/scientific_design_review/review-1.2.0/image-review-plan.json
+prior_receipt: results/scientific_design_review/audit-1.1.0/cell-evidence-audit.json
+prior_receipt_sha256: 9dfc3e408f2c4e633fcf5000f19bafd36497a93c3d368af0deca59fc1cdeec4c
+storage_receipt: results/phase3/storage_audit.json
+storage_receipt_sha256: d479185ce1f4204b71574f9aa8a9d3c679c81b38793a5e24fd8dc82a362e2f8e
+scene_manifest_key: vizag-geoai/v2/manifests/scene_extraction_manifest.jsonl
+dw_prefix: vizag-geoai/v2/labels/dynamic_world/contract-5.1.1/{epoch}/
+composite_prefix: vizag-geoai/v2/processed/sentinel2/composites/contract-3.5.0/{epoch}/
+dw_roles: [built_statistics, label_mode, valid_count]
+composite_roles: [composite, valid_obs_count]

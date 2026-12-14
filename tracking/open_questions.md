@@ -1,5 +1,184 @@
 # Open Questions / Assumptions Pending Confirmation
 
+**14 December measured screen complete: prioritize temporal/target validity.**
+Clay CVmeanAP0.5349 became developmentAP0.0717; tree CV0.5272 became0.0889,
+on the common4062-cell2020→2022development cohort(136positives). No added value
+established; all paired C-gain intervals include0. These measured gaps do not
+identify a cause: AP depends on prevalence,2022labeldip remains unresolved,
+and pretraining overlap prevents confirmatory historical claims. Keep promotion
+on hold. Next scoped scientific review should distinguish label/observation
+support changes from genuine land-change differences and model limitations.
+Do not automatically change thresholds, relabel, tune2022→2024benchmark or
+start a new architecture. docs/clay-controlled-screen.md has exact evidence.
+
+**13 December delegated screen:** user authorised completion through a measured
+Clay adds-or-not answer, without routine questions. Research choices are frozen
+in configs/clay_screening.json: retrospective DW proxy claim, train2018→20 and
+develop2020→22, same buffered folds and research top10%capacity/AP-effect rules.
+Not a business-approved operating target or confirmatory forecast. Still open:
+physical truth/2022dip cause and pretraining overlap. Those limits are disclosed,
+not treated as cured by a new encoder. No benchmark tuning or relabelling.
+
+**Current: all twelve fixed DW cases measured; observation selection is not a cure.**
+All12have2500commonpixels; numerical10ppstatusdiffers2/12for2022-24,0/12for
+2020-22. All4drop/rebound cases retain dips. No physicaltruth/cause/citywide
+error rate follows from this selected sample. Remaining: actual paired
+Sentinel/SCL masks, reference evidence or explicit proxy-only claim, real-image
+acceptance, start-time issuance cohort and frozen operating/evaluation criteria.
+Do not replace labels with selected-date variants or infer training authority.
+See docs/dw-observation-sensitivity-results.md; older11case proposals below
+are consumed, not outstanding downloads.
+
+**Current11December2026: single-case observation-set sensitivity measured.**
+Same2500pixels support both subsets/all3epochs. Full/selected fractions differ;
+2022dip remains under both. Numerical10pp status differs for2022-2024 in this
+one outcome-stratified case. This is not citywide label accuracy or proof of
+2022cause. Need remaining11fixedcases and actual joint Sentinel/SCL support;
+independent truth and controlled redesigned evaluation remain unresolved.
+Per-asset before/after versions stable for thisrun, not proof of immutable
+historical pixels or physical construction. Never relabel based on this one case.
+
+**Current11December2026: historical manifest payload/membership question resolved.**
+All three exact-version payloads match observed hash pins, expected schema,
+grid, boundary and output identities. Their source lists equal current catalog
+(assets33/32/31,groups33/32/29); no missing/extra IDs in these comparisons.
+This is observed-pin consistency, not independently verified historical pixel
+truth. Per-asset DW algorithm versions absent from manifests; their historical
+pixel equality remains unverified. Still open: matched-date/full-season and
+joint-support sensitivity, independent physical truth or qualified proxy-only
+claims, real-image mask/date/embedding acceptance, confirmatoryevaluation and
+operating criterion.2022dipcause and predictive improvement remain unresolved.
+
+**Current,11December2026: selected acquisition-identity question resolved.**
+24/24 pass exact L1C asset/product/spacecraft/orbit/tile checks. Nine source/DW
+system-clock differences remain reported without an established cause, not
+silently corrected or fitted to a tolerance. Still open: actual historical
+manifest payload/source membership, DW per-asset historical versions, raw L2A
+pixel provenance,2022labeldipcause, matched-date sensitivity, independent truth,
+Clay real-image acceptance and confirmatoryevaluation. Three pinned historical
+B2 manifests total11844bytes; next separate read proposal is in diagnosis spec.
+
+**Current, 11 December 2026: inventory/query-miss questions resolved narrowly.**
+96 catalog assets; 24/24 selected token candidates. Saved-evidence review
+reproduces all old responses and shows all 12 negative queries excluded
+candidates by the time filter. Do not report those 12 as unknown catalog absence.
+Still unresolved: canonical L1C/L2A product lineage, historical versions, 2022
+label-dip cause, matched-date pixels/independent truth, real Clay acceptance and
+confirmatory evaluation. The next 24 exact L1C metadata reads need their distinct
+collection/field scope; current four-property DW approval does not authorize
+them or any model fitting.
+
+**11 December2026 - D2 retained evidence, two concrete unresolved gates.**
+Canonicalmatch:12of24selectedexactqueriesnomatch (2020/22/24:5/3/4). Thisdoes
+notproveDWimageryabsent. DWhasL1C-sourceidentitiesandcloud<=35generationrule,
+whereasstoredselectedproductsareL2A; identity/eligibility hypothesesneedmetadata
+proof,notnearest-datefallback. Inventorystability:first2020seasonalquerytimed
+outat45s twice;2022/24inventoryunattempted. No latencycauseestablished. Current
+matchedmetadataDW3.5/QA1isnotproofofhistoricalrasterversions. FullD2matchedpixel
+comparison,independenttruth,realimageacceptanceandconfirmatoryevaluationremain
+open. Latest33executor+10savedreviewtests don't establishforecastaccuracy.
+
+**11 December 2026 - D0/D1 complete internally; scientific decisions open.**
+Approved D0 run passed after90 targeted Modal tests and reproduced4425-cell
+legacy growth frequencies18.58/3.14/16.54%; cohort turnover alone is not the
+cause. No independent truth or causal explanation established. Start-time
+issuance remainsNULL because membership inputs were outside approvedscope.
+Next D2 needs a separately bounded metadata/asset-matching and pixel proposal;
+seasonal aggregates cannot recover individual-date classes/confidence. D3
+references/rights/interpretation, Clay real-image acceptance, pretrainingoverlap,
+operating criterion and new confirmatoryevaluation remain unresolved. No weights,
+new image/data acquisition, fitting or Git publication approved by D0.
+Older approval-pending D0 statements below are historical, not current blockers.
+
+**11 December 2026 — D1 numerical diagnosis completed, not causal validation:**
+12-case saved support counts separate source-missing from mask rejection;
+selected Sentinel dates are not the full seasonal DW observation set. D0
+real-table reads/outputs need exact-scope approval. Start-time issuance remains
+unresolved and must not be invented from all-epoch eligibility. Physical
+references, DW observation-set sensitivity and confirmatory evaluation remain
+open even if D0 structural reconciliation passes. No label edits/model gains.
+
+**11 December 2026:** C2a's engineering blocker is resolved: isolated denial
+reproduction, safe native boundary, crash containment and169 targeted tests,
+then a successful24-window live decoder probe within approved caps. No mask
+acceptance or predictive improvement follows. Remaining: pinned AOI-mask input,
+cloud/normalization/date-support coverage, exact D0/D1 row/table scopes,
+independent physical references and trustworthy confirmatory evaluation.
+Full image/weight/training scopes still require review. Older native-abort
+pending statements are history, not a reason to repeat the completed probe.
+
+**10December2026 latest:** C1 actual strict encoder load and six synthetic
+GPU forwards are now verified (attempt4). Size/SHA,exact410 keys,shape/token/
+finite/mask/gradient/repeat/batch/sensitivity passed. No B2/data/fits. Remaining
+questions: real-image normalization/coverage/masks and date support, source
+range/transfer scope, label measurement validity, pretraining overlap, evaluation
+independence and predictive skill. No data/training approval follows from C1.
+Older pending-encoder/GPU statements below are historical, superseded here.
+
+**10 December2026 latest:** approved exact AWS addition now implemented/tested,
+731 regression/64 isolated Modal checks passed. Both observed GCP/AWS hosts
+allowed with unchanged safety/content gates; no wildcard. Any new full transfer
+needs fresh exact attempt4 approval. Actual strict encoder load/six GPU forwards
+and accuracy remain unverified. Older pending-AWS-fix text below is historical.
+
+**10December2026 latest:** approved current GET probe gives host_not_allowed
+for documented us.aws.cdn.hf.co. GCP is allowed, AWS not yet. Exact AWS addition
+and tests are proposed, not implemented/approved. Original attempt3 URL remains
+unknown; payload/strict encoder/GPU checks after policy review still pending.
+No further live probe or full transfer is authorized by completed diagnosis.
+
+**10December2026 latest:** safe rejection telemetry and ranged-GET metadata
+probe pass720 regression/53 isolated Modal checks. No permission widening or
+live network probe. Original attempt3 endpoint/reason still unknown. Approve
+the bounded CPU-only GET-header diagnostic before any further full transfer;
+new observed endpoint still needs provider verification. Real C1 GPU pending.
+
+**10December2026 latest:** approved attempt3 failed at the URL redirect guard,
+before body transfer. Rejected hostname/URL property not captured; actual GET
+routing must be diagnosed, not inferred from previous HEAD. No new transfer/
+host expansion approved. Prior attempt2 verified file and tested exact410-key
+policy remain valid; real strict encoder load/six GPU forwards unverified.
+
+**10December2026 latest:** exact410 ignored-key policy is source-reviewed,
+implemented and verified on Modal (706 regression/45 isolated). Hash-pinned
+receipt membership, not prefix wildcards. No fresh transfer is authorized;
+real strict encoder loading and six GPU forwards remain pending. Previous
+unreviewed-policy statements below are history. Label/accuracy gates unchanged.
+
+**10 December2026 update:** approved attempt-2 transferred and SHA-verified the
+real checkpoint. Restricted load passed;265 encoder schema/finiteness checks
+passed. Exactly410 unused keys (decoder65/proj2/teacher343) remain unapproved,
+causing the planned stop before strict load/forwards. Review exact key inventory
+against official pinned architecture before proposing any ignore policy; no
+permission widening or new transfer approved. Older unverified-payload and
+awaiting-attempt-2 statements below are superseded. No accuracy evidence yet.
+
+## Clay redesign gates - 9 December 2026
+
+C0 source/dependency image and schema are now measured. C1 strict executor
+passes 26 synthetic Modal tests; its one approved transfer attempt stopped at
+an unlisted redirect, before body read/loading. Real checkpoint loading remains
+unverified and any second transfer needs fresh approval. HEAD-only diagnostic
+has 15 passing synthetic tests (693 full Modal regression); no live HEAD yet.
+The approved HEAD now identifies us.gcp.cdn.hf.co:443, explicitly listed in
+official Hugging Face download docs. Exact-host fix/testing was approved and
+completed on 10 December:705 regression and38 isolated Modal tests passed.
+Any second weight transfer still needs fresh approval. Original GET hostname and actual CDN
+payload availability remain unknown. Non-encoder keys are not allowlisted;
+inspection may stop for review and a subsequent transfer would need fresh
+approval. No inferred prefix permissions. See the current C1 section of
+`docs/clay-checkpoint-compatibility-proposal.md`; older lock/implementation
+questions below predate C0. Pretraining overlap and scientific gates remain open.
+
+Specification is prepared in `docs/clay-compatibility-and-label-diagnosis.md`.
+Public checkpoint revision/hash/size are resolved as metadata only. Still open:
+encoder-only safe loading and dependency lock; six-band/128-pixel behaviour;
+checkpoint-specific pretraining overlap; exact source ranges/transfer proposal;
+approval of new 5% support and four-date probe rules; whether to acquire daily
+DW evidence for matched-date diagnosis; independent reference source/taxonomy;
+new confirmatory evaluation and operational precision/review-capacity goal.
+No weights/data/B2 execution is approved by the specification request.
+
 Values and assumptions that must come from the user — never guessed, per `plan.md` Section 0's rule that
 credentials, bucket names, storage limits, and similar values must be stated explicitly and paused on.
 

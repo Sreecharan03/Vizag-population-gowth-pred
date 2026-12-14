@@ -10,7 +10,7 @@
 data/
 
 # Model artifacts, predictions, logs — regenerable, not source
-models/
+/models/
 predictions/
 logs/
 

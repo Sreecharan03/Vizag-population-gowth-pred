@@ -1,0 +1,52 @@
+# User approved the four-object scope; no model fitting is part of this audit.
+contract_version: audit-1.1.0-cell-evidence
+execution_approved: true
+approval_date: "2026-12-03"
+approval_basis: "User approved the exact four-object audit proposal, implementation, tests and run"
+maximum_source_bytes: 1125075
+maximum_receipt_bytes: 1048576
+b2_writes_authorized: false
+model_fits_authorized: false
+expected_cells: 6371
+expected_evidence_rows: 25484
+expected_transition_rows: 19113
+epochs: [2018, 2020, 2022, 2024]
+transitions: [[2018, 2020], [2020, 2022], [2022, 2024]]
+quantiles: [0.0, 0.05, 0.25, 0.5, 0.75, 0.95, 1.0]
+reversal_magnitude: 0.10
+near_threshold_distance: 0.01
+maximum_examples_per_three_epoch_window: 12
+maximum_examples_total: 24
+absolute_fraction_tolerance: 1.0e-10
+relative_fraction_tolerance: 0.0
+maximum_observations: 64
+receipt: results/scientific_design_review/audit-1.1.0/cell-evidence-audit.json
+runtime:
+  profile: sankar132095
+  environment: main
+  python: "3.12"
+  cpu: 2
+  memory_mib: 4096
+  timeout_seconds: 600
+  retries: 0
+sources:
+  evidence_manifest:
+    key: vizag-geoai/v2/manifests/built_cell_epoch_manifest.contract-5.1.1.json
+    bytes: 5614
+    sha256: addcebd135e471e4d9104f3089e9710ce628c5225dfbe288aa8e0d99b892ff96
+    version_resolution: unique_current_version_then_hash_verify
+  evidence:
+    key: vizag-geoai/v2/derived/labels/contract-5.1.1/built_cell_epoch_features.parquet
+    bytes: 923926
+    sha256: 58c66fd51b752a0fe195bd9570cd186c66338f52a5c2c1e07565d1362126ecb2
+    version_resolution: manifest_binding_and_unique_current_version
+  label_manifest:
+    key: vizag-geoai/v2/manifests/growth_transition_manifest.contract-5.2.0.json
+    bytes: 5935
+    sha256: d56ee92a88d220ed807ee417c393b2224c5f4f64bcc424fe28784a575975f632
+    version_id: 4_z2250dbc1f968e033a7050713_f114c12d15b7b8806_d20261114_m123958_c005_v0501031_t0039_u01794659998444
+  labels:
+    key: vizag-geoai/v2/derived/labels/contract-5.2.0/growth_transition_labels.parquet
+    bytes: 189600
+    sha256: a86ba09786f15870085252d29f3c78d50334dba8f64617b5a95537222f115f45
+    version_id: 4_z2250dbc1f968e033a7050713_f117bd326f2e24573_d20261114_m123957_c005_v0501033_t0003_u01794659997934

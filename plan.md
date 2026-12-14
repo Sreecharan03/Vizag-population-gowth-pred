@@ -558,6 +558,13 @@ tests/unit/test_labels_*.py
 
 ## Phase 6 — Dataset assembly & train/validation/test split
 
+**Implementation status (2026-12-02):** Parts 6.1–6.4 are implemented, published under
+contract 6.0.0 and independently reviewed on Modal. Each E1–E4 dataset has 9,053 training
+rows and 4,504 temporal-holdout rows. Five contiguous spatial folds use 2 km blocks and
+a 500 m buffer. Predictor source-epoch checks found zero violations; this is retrospective
+reference-year validation with explicit source-vintage and cohort qualifications. The user
+gate below remains pending. See `docs/phase-6-completion.md` before any model training.
+
 **Objective:** assemble final modeling datasets per experiment (E1–E4) and split them correctly — temporal holdout plus spatial-block cross-validation.
 
 **Directory structure added**
@@ -631,6 +638,13 @@ tests/unit/test_baseline_model.py
 ---
 
 ## Phase 8 — Multimodal models & ablation (E2–E4)
+
+**Scientific-review prerequisite reopened by the user on 3 December 2026:** do
+not execute Phase 8 batches yet. The first read-only label/feature/time audit is
+complete, but independent reference-label validation, an exact forecast cutoff
+and a revised evaluation protocol remain open. Preserve the E1 baseline and all
+existing inputs. Any subsequent tabular/TabPFN or image-forecasting comparison
+requires its own approved proposal. See `docs/scientific-design-review.md`.
 
 **Objective:** Random Forest / XGBoost / LightGBM trained on E2, E3, E4; the ablation comparison that is a core contribution of the project.
 

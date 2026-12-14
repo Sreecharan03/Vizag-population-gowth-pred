@@ -1,27 +1,614 @@
 # Phase-by-Phase Progress
 
+**14 December: corrected Clay comparison COMPLETE; added value NOT established.**
+All engineering gates and final independent offline review passed on Modal.
+Matched training/development cells: 3,961 / 4,062; 136 development positives.
+AP: A 0.0640, B 0.0691, tree 0.0889, Clay 0.0717. At top 10%, tree precision /
+recall were 9.58% / 28.68%; Clay 7.37% / 22.06%. All paired Clay-gain 95% CIs
+include zero. This is not deployment-ready evidence or accuracy. Training-fold
+scores did not carry over to temporal development. The target, 2022 dip and
+pretraining overlap remain unresolved. No promotion, new search or benchmark
+tuning. Complete receipts are under `clay-screen-1.0.1`; all workers finished.
+Full results: `docs/clay-controlled-screen.md`. Baseline, labels and exposed
+benchmark preserved; no B2 writes, Git publication, deletion or overwrite.
+
+**Earlier 14 December checkpoint: comparison approved; extraction running.** Scope
+presented and recorded in handoff:32pinnedCOGs5.94GB plus one5.16GBcheckpoint,
+L4/32GiB on sankar132095/main; then CPU comparison only after all gates pass.
+App ap-R57RL4TRvfeeQShGbcyOhL, call fc-01M9SFHVT0Z80D6JACC6EEVNHB.
+Create-only1.0.1outputs; original baseline/exposed benchmark untouched. No
+predictive result yet; submission is not completion. Stop on any error.
+
+**14 December: parity repair completed and independently reviewed.** Real
+Modal pilot reproduced all79legacydatevectors exactly; all96input/mask/QC
+identities match. Corrected highest-policy reference passes all1–64batch/date/
+season/permutation gates without relaxing tolerance. Offline numeric review
+reproduced old seasonal mismatch and verified corrected mappings/means.
+Corrected-workflow regression:158passed,11knownRasterio warnings. No full
+cohort retry, model fitting, benchmark scoring, B2 writes or accuracy-gain claim.
+See docs/clay-precision-correction.md and handoff for exact evidence.
+
+**14 December: client explanation completed; existing Clay failure collected.**
+New12-page PDF and editable Word under results/client_refinement_2026_12_14/.
+All12PDFpages visually reviewed;10evidence files embedded; original reference
+PDF/images/results hash-checked unchanged. Only document rendering/package
+checks ran locally; no scientific tests/fits/newjobs/B2reads. Existing Modal
+call returned failed pilot-vector parity (handoff has exactSHA/call). No valid
+batch embeddings or newA/B/B_tree/C comparison scores; root cause unresolved.
+
+**13 December (delegated completion): controlled Clay screen started.**
+The user authorised completion through a measured adds-or-not answer. New design
+is frozen before scoring in configs/clay_screening.json and documented in
+docs/clay-controlled-screen.md. CPU/GPU gates precede live acquisition/fitting.
+No performance result yet; original baseline and exposed benchmark preserved.
+
+**13 December (2018 planning): saved inventory and proposal complete.**
+67 targeted tests passed on Modal; zero outbound/B2/EE/weights/fits/secrets.
+Historical Phase3 records already pin16rasters/8scene pairs (3,002,090,358B);
+no current remote validation or imagery download. Proposed metadata-only scope
+<=7,045,029B/18HEAD/1,026GET, no GPU or B2outputs, still unapproved and not
+implemented. See docs/clay-2018-source-admission-proposal.md. No active job.
+
+**13 December (A1 LIVE): engineering acceptance PASSED.** 96cell-date masks
+checked;79accepted date vectors,11season-mean vectors and1explicit abstention.
+C2a359block/24windowhash parity,96core-mask parity,237deterministic/invariant
+frozen forwards. Exact approved B2/checkpoint payloads; no retry/error/write/
+fit/relabel. Saved outputs3213348B, create-only. Offline artifact review PASSED:
+all79date bindings,11bitwise exact recomputed means,96mask records, schemas,
+hashes, abstention and2864range/16HEAD accounting; zero new requests/forwards.
+No active job. Review receipt output-review-attempt-1.json (see handoff forpins).
+This is not model training, predictive improvement or physical-label validation.
+
+**13 December (A1 executor):** end-to-end engineering executor implemented;
+matching CPU regression PASSED282tests (14known warnings,24.97s), then
+random-init whole-pipeline L4 check PASSED20.881s, app
+ap-iM433xQrp1ZnX8OZIWZHHE. Both offline, no B2/EE/weights/fits. Single approved
+live command started app ap-L3sK00ltMtG7bMbufvFlsx; final result pending. Baseline,
+labels and exposed benchmark preserved. No accuracy improvement claim.
+
+**13 December (A1 implementation): consolidated scope approved.**
+Increment 1 implements the label-free pinned 2020 scope, exact budget/window
+checks and C2a parity gate. Offline Modal component regression PASSED:
+256 tests, including 26 new checks, 9 known warnings, 22.11s, no failures/skips
+or outbound connections. App ap-UgzKCLPwrQYc0iBG0vvvBw; no active job.
+Receipt: clay-acceptance-1.0.0/scope-tests-attempt-1.json. No A1 live executor, transfers,
+weights or inference yet. Whole-executor testing remains required before live.
+
+**13 December (A1 env): attempt2 PASSED on sankar132095/main.**
+230targeted CPU tests passed22.50s,9known warnings;11/11new A1tests passed,
+0failures/errors/skips. All283source/fixturehashes and version gates passed,
+pipcheck0. Sameimage im-irROhttpLKKBhSo2Llfe69 L4synthetic test passed12.743s:
+exact same-shape repeats, masked-value invariance, finite2048features.
+No secrets/B2/EE/weights/fits; no activejobs or real-image acceptance claim.
+Proposal docs/clay-a1-execution-approval.md awaits one scoped approval.
+Attempt1 preserved; attempt2 jobs/outputs occupied; no rerun.
+
+**13 December (A1 env): combined torch+rasterio image built (`im-OpIVx5jDL1sZke9Ir66ZyV`); version/pip gates passed; regression attempt-1 failed on missing baked joint-support fixtures (52 failed / 178 passed). Attempt-2 prepared, awaiting approval. A1 not authorised.**
+
+**13 December (later): route, evaluation spec and A1 acceptance proposal drafted.**
+`docs/forecast-completion-route-and-clay-acceptance.md`. Two offline Modal runs
+(zero B2/EE, no secrets): transport diagnostics 114 passed; context geometry
+measured the 1,320 m input footprint, 3-row band exclusion and ≥10.5% AOI-only
+Clay abstention. A1 proposal: 2020 epoch, 12 cells, 750,157,348 bytes / 2,864
+GETs / 16 HEADs + 5,158,764,629-byte checkpoint, L4, about US$0.25–0.55. Not
+approved. No fits, labels, weights or benchmark views. Six decisions open.
+
+**13 December: evaluation redesign draft and46targeted guards passed on Modal.**
+Only sankar132095/main, Python3.12.10; zero outbound/secrets/B2/weights/fits.
+`docs/forecast-evaluation-review-2.md` and JSON counterpart specify unchanged
+proxy target, cutoff/cohort separation, exposed-period roles, full1280m patch
+separation and the A–D ablation sequence. Draft retains five unresolved
+scientific choices and grants no training permission. Receipt
+forecast-review-2.0.0/protocol-review-attempt-1.json SHA7c79c121... .
+This is46new targeted tests, not a full regression or predictive improvement.
+No active jobs. Existing baselines/labels/benchmark remain preserved.
+
+**Latest 13 December 2026: joint-support diagnostic completed offline, zero B2.**
+The missing 20240330 pair's 12 core masks are uniquely determined by pinned
+review-1.4.1 counts (2500 or 0 of 2500). 42 Modal tests passed (3.26 s,
+outbound 0); receipt `joint-support-completion-attempt-1.json` SHA `8ef968b2...`.
+At >=4 dates: zero >=10pp predicate changes vs DW-only support; 2/12 full-vs-
+selected disagreements (2022-24) unchanged; four dips persist. Four cells sit
+exactly at the 4-observation minimum in 2024. B2 503 issue deferred, not fixed.
+Scientific label/evaluation gates remain open; no fitting or labels changed.
+
+### Reconciled performance history (verified 13 Dec against saved receipts)
+
+All AP values are threshold-free. Precision/recall depend on the probability
+cutoff shown. Proxy labels (DW >=10pp built-fraction change), not physical truth.
+
+| Run / file -> field | Model, predictors | Train | Evaluated rows (prevalence) | AP | Cutoff: precision / recall |
+|---|---|---|---|---:|---|
+| Phase 7.2 E1, `part7-baseline-build.json` -> `spatial_oof_model_metrics` | logistic C=1, 5 index means | 5 spatial folds over 2018-20 + 2020-22 | 9,053 OOF (11.39%) | 0.3700 | 0.5: 52.49% / 9.21% |
+| same, `part7-baseline-review.json` -> `metrics.spatial_cv.folds[0..4]...pooled` | same | per fold | 1,641-2,004 per fold | 0.339, 0.379, 0.398, 0.358, 0.454 | - |
+| same -> `metrics.spatial_cv.out_of_fold.transitions` | same | same | 2018-20: 4,558 (19.39%); 2020-22: 4,495 (3.27%) | 0.4186; 0.0611 | - |
+| E1 temporal holdout -> `temporal_holdout_metrics.model` | same | 2018-20 + 2020-22 (9,053) | 2022-24 legacy-eligible 4,504 (16.56%) | **0.292904** | 0.5: 50.00% / 0.94% (7 TP) |
+| proxy-1.0.0 development, `development-receipt.json` | logistic / HistGB, same 5 | 2018-20 only (4,566) | 2020-22 issued 4,504 (3.26%) | 0.0602 / 0.0667 | 0.15 (selected here, optimistic) |
+| proxy-1.0.0 benchmark, `benchmark-receipt.json` -> `report.candidates.logistic` | logistic | 2018-20 only | 2022-24 issued 4,513 (16.53%), **previously exposed** | **0.275247** | 0.15: 30.41% / 19.03%; 0.5: 27.08% / 1.74% |
+| same -> `report.candidates.hist_gradient_boosting` | HistGB | 2018-20 only | same | **0.282794** | 0.15: 32.09% / 23.06%; 0.5: 31.82% / 1.88% |
+| spatial bootstrap, `spatial-uncertainty/receipt.json` | tree minus logistic | - | same, 2 km / 5 km blocks | +0.0075 (CI -0.0085..+0.0228 / -0.0094..+0.0241) | - |
+
+Constant (prevalence) AP references: 0.1656 (4,504 rows) and 0.1653 (4,513 rows).
+The two holdouts differ in cohort rule (legacy eligibility vs issuance),
+training periods and estimator, and the benchmark had already been seen. They
+must not be read as a clean regression or improvement. No saved headline AP is
+~0.19 or ~0.34: the nearest values are logistic recall 19.03%, 2018-20
+prevalence 19.39%, and baseline fold-0 AP 0.3391 (one fold of five).
+
+**Latest12December:106Modal tests passed; approved503 retry exhausted.**
+Fresh frozen-source test2 passed8.65s/outbound0 after an earlier snapshot
+handoff mismatch correctlyblocked execution. Live final-pair first range
+returned503three times; stopped20.46s,3GET1HEAD,0completedpixelbytes.
+23of24pairs preserved with unchanged hashes; no summary/scientificcompletion.
+No active jobs, further retries, labels/fits/weights/B2writes/Git. Next scope
+requires targeted service/download-path investigation, not wholebatchrestart.
+Detailed evidence in docs/sentinel-joint-support-proposal.md and handoff.
+
+**Latest: final-pair resume stopped onB2HTTP503;23pairs safelypreserved.**
+92offline tests passed; only12.58MBread before49thGETfailed, not anotherfull
+batch. Firstprobe succeeded,laterGETfailed. No scientificcompletion/training.
+Backblaze-recommended bounded503backoff needs explicitexception to current
+stop-any-error policy; proposal55.89MB/214GET/2HEADmaxnotimplemented/executed.
+No activejobs, labels/fits/B2writes/Git. See joint-supportproposal for evidence.
+
+**Latest12DecemberIST: reliability fixes verified; audit2stopped on B2HTTP503.**
+80offline tests passed and live failure retained ServiceUnavailable cause and
+23completepairs/276daily mask records. Final20240330pair remains unfinished;
+no scientificjoint-support completion, no fitting/labelchanges. New targeted
+resume proposal only50646331bytes/194GET/2HEAD, not another1.84GBbatch;
+not yet approved/executed. All old evidence preserved, no activejobs.
+
+**Latest: joint-support live audit FAILED, stopped without retry.**
+77offline tests passed, but live final20240330reflectance decode returned
+RasterioIOError/transport latch after566.48s,6872GET47HEAD,1799202829completed
+bytes. Underlying transport status not captured; no cause guessed. Saved
+failure receipt, no numeric mask/summary artifacts. Need first-cause logging,
+durable scene checkpoints, tests and fresh exact rerun scope. Joint scientific
+gate remains open; prior12caseDWcheckcomplete, labels/baseline unchanged.
+
+**Joint-support preparation complete, live audit NOT started.**
+35offline Modal tests passed0.93s,outbound0. Actualmaskpolicy bound to existing
+configs/preprocessing.yaml;54pxhalo/50pxcore and fixed4dateprimarysupport.
+Saved conservative range envelope verified:1837790536bytes/7019GET/48HEAD.
+Separate B2approval and liveexecutor implementation/acceptance still required.
+No newdata/weights/fits/writes/labels/Git. See sentinel-joint-support-proposal.md.
+
+**Current: twelve-case DW observation sensitivity COMPLETE.**
+93offline Modal tests passed; bounded eleven-case live batch and saved-result
+review succeeded.0B2requests;669504newpixelbytes,6metadata/33thumbnail/33GET,
+42.204sworker. All12cases2500commonpixels;10ppdisagreement0/12(2020-22),
+2/12(2022-24). Four diagnostic dips persist in bothsets. Labels/baseline kept,
+no citywideerror/cause/accuracygain claim. Fullresults and receipts:
+docs/dw-observation-sensitivity-results.md. Actual joint Sentinel/SCL support,
+reference/qualifiedclaim,real-imageacceptance/evaluation remain. Noactivejobs.
+
+**Current11December2026 - One-cell paired-DW canary and threshold review complete.**
+86acceptance/regression tests passed9.22s, zero outbound on Modal3.12.10.
+Same tested image completed6metadata/3thumbnail/3pixelGET operations in8.197s,
+60864pixelbytes;0newB2requests. Reused pinned boundary; all2500AOIpixels
+supported across2020/22/24. Full/selected fractions=.5488/.702,.3748/.418,
+.5164/.5056. Metadata stable,0count-mask disagreements. No fits or label changes.
+Offline5checked threshold arithmetic confirms2022->2024 full+.1416 versus
+selected+.0876 crosses different sides of10pp; one-cell diagnostic only.
+2022dip persists under both sets; no physical cause/accuracy/80%claim.
+Next: separately scoped11case expansion, then joint Sentinel/SCL support and
+scientific image/model validation. Fullproject/D2 remains incomplete.
+
+**Current11December2026 -84tests pass; live canary stopped before EE at CRS guard.**
+Alias fix verified; transport tests now pass. Live boundary pin/version verified
+but decoder rejected its legitimate projected EPSG32644 metadata. No pixels
+or EE metadata attempted. CRS correction and real-boundary test implemented,
+not retested. Planned resume reuses saved boundary, zero new B2 requests.
+Scientific canary result/2022cause/modelgain remain unestablished.
+
+**Current11December2026 - Canary implemented, offline guard correction pending tests.**
+User approved exact one-cell/three-epoch scope. First Modal acceptance run:
+71passed/13failed9.59s, zero outbound.13failures share the inList/listContains
+serialized-function guard mismatch; no live submission or source read.
+Narrow correction/assertion added, untested. Preserve failed attempt; next is
+fresh test2, not training or repeated approval. No scientific-canary result yet.
+
+**11December2026 - Paired pixel-statistic rules tested, canary scoped.**
+16synthetic Modal tests passed0.22s, zero outbound. New diagnostics enforce
+identical supports and stable temporal denominators, report ties/count-mask
+differences and distinguish unscorable from zero growth. No live pixels/B2/fits.
+One-case/three-epoch canary proposal in diagnosis spec; executor/transport/mask
+tests still required before live. Neither2022cause nor modelgain established.
+
+**Current11December2026 - Historical manifest review complete.**
+Packaging corrected;113 affected tests passed1.68s on Modal3.12.10, zero
+outbound. Same tested image completed3HEAD/3GET,11844verifiedbytes, zero errors
+in2.297604199s. All three payloads match observed pins; schemas, grid, boundary
+and raster-output bindings pass. Stored/current source lists equal: assets
+33/32/31 and acquisitions33/32/29 by2020/22/24. Failed attempt preserved.
+No pixel/weight download, fit, B2write, label replacement or Git publication.
+Historical per-asset versions/pixel equality, matched-date sensitivity,
+independent validation, real-image acceptance and redesigned model evaluation
+remain open. No project80%or improvement claim. Older blocked notes below
+describe superseded checkpoints, not the current manifest-review outcome.
+
+**11 December2026 - Approved manifest review blocked at offline execution tests.**
+Three-manifest read scope is now approved, NOT consumed. New execution wrapper
+test1:78passed/31failed/4errors,2.30s,zero outbound. Older image omitted ee and
+saved regression fixtures; no live job submitted and no B2 reads. Failure
+preserved; follow standing stop-on-error rule, no automatic rerun. Fix packaging
+and run fresh tests before live. Earlier87-test validator pass is still valid
+for its own image/code only. Project has not reached an evidence-based80%.
+
+**11 December 2026 - Historical manifest validator ready, live review pending.**
+87 synthetic/affected regression tests passed on Modal3.12.10 in1.72s, zero
+outbound. Checks observed payload pins, strict production schema, epoch/window,
+grid/boundary/output bindings, counts and acquisition grouping. Reports source
+membership differences; never infers historical pixel or algorithm equality.
+No live manifests read, no B2/pixel/weight/model/Git mutations. Receipt
+historical-manifest-tests-attempt-1.json, app ap-xka44LQwXDxpMQrPaHDfVJ.
+This is engineering readiness, not a closed scientific stage or80%completion.
+
+The earlier approximately65%figure is a rough deliverable estimate, not an
+audited ratio or accuracy score. Do not increase it for test/code volume.
+Before a defensible later-stage completion claim: finish historical provenance
+review and matched-date sensitivity; resolve independent truth or explicitly
+qualify proxy-only claims; accept real-image masks/dates/embeddings; execute
+predeclared controlled model evaluation. Final product/report then follows the
+measured outcome, including a negative result if improvement is not supported.
+
+**11 December 2026 — Source acquisition metadata check complete.**
+24/24 pass the exact source/product/spacecraft/orbit/tile invariants;122 affected
+tests passed on Modal. Used23fresh L1C lookups plus one saved response, staying
+within the24-source budget. Nine catalog-clock differences are recorded with
+unknown cause. Historical pixel provenance, matched-date label sensitivity,
+independent truth and redesigned evaluation remain open; no training improvement
+or full-project completion claimed. Next: separately scoped11844-byte B2
+manifest review, prepared but not executed. All baseline/evidence preserved.
+
+**11 December 2026 — Catalog metadata stage complete, scientific D2 open.**
+Nine monthly queries completed: 96 assets, 24/24 unique selected token candidates.
+The 56 pre-execution tests, 10 offline evidence-review tests, and final broader
+89-test affected-label suite passed on Modal. Old query outputs reproduced
+exactly: all 12 negative results are explained by the narrow time filter.
+No physical-lineage, 2022-cause or prediction-gain claim. Baseline/labels preserved.
+Source lineage and later pixel/model execution remain separately gated.
+
+**11 December2026 - D2 partial results verified, NOT stage/project completion.**
+Latest33executor tests passed;10saved-reviewtests passed on Modal0outbound.
+Discoveryauth-headerissuefixed/measured. Live2and3 eachmade25metadataattempts,
+completed24selectedqueries thenfirst2020inventoryReadTimeout45s. Failedreceipts
+preserved;live3retainsresponses. No seasonalinventories completed;no newpixel/
+B2/weights/fits/Git. Exactmatches3/8,5/8,4/8 for2020/22/24;nomatchnotabsence.
+NeedcanonicalL1C/DWidentity,eligibilityandseasonalprovenancebeforecomparison;
+2022causeunresolved. D0/D1 complete; training/physicaltruth/evaluationgatesopen.
+
+**11 December2026 - D2 metadata implementation, offline gate NOT passed.**
+27 passed/2 failed on SDKgte serialization intoFilter.not; no outbound/EE/B2/
+pixels/fits. Stopped, failure preserved. Explicit named-comparison correction
+implemented with unchanged guard; new offline testattempt2 pending. No live
+submission, D0/D1 unaffected,2022cause still unresolved. See bugs_and_fixes.
+
+**11 December 2026 - D0 completed on Modal after verified ordering fix.**
+90 targeted tests passed3.50s; one approved live audit reconciled6371cells,
+25484cell-years,19113transitions and12742trajectoryrows.4HEAD/4GET,
+1125075bytes verified,0errors/0writes/0fits; outputs saved and hash-verified.
+Same4425legacycells reproduce growth18.58/3.14/16.54%; no cause/accuracy
+claim. D0 internal structural+D1saved-observationdone; issuanceNULL,D2/D3,
+realembeddingacceptance and predictive-evaluationgates remain open.
+Next boundedD2metadata/matchingproposal; no new acquisition/training approved.
+
+**11 December 2026 - D0 scope approved; live run NOT started.**
+Guarded reader/output implementation reached Modal offline tests:
+59 passed, 1 failed (4.09s). A deliberately null eligibility flag reaches
+arithmetic before boolean validation. Stopped with evidence preserved;
+required ordering fix and fresh passing test attempt remain. Zero B2 reads,
+writes or fits. See bugs_and_fixes.md; D1 is complete, scientific gates open.
+
+**11 December 2026 — D1 saved observation diagnosis completed on Modal.**
+Validated288case-dates/48sources/36panel refs after32targeted tests passed.
+Separated nonfinite/nodata support from mask rejection; no imagery rerun,
+B2 reads, fits or label changes. New D0 strata/trajectory code synthetic tested,
+but real25484/19113-row reconciliation needs proposed1125075-byte approval
+and tested exact IO. No conclusion that missingness caused2022's label dip.
+
+**11 December 2026 — native fix verified and C2a live decoder COMPLETE.**
+Isolated four-case diagnosis identified unapproved-block read as native-abort
+trigger. Fixed native callback exception boundary without relaxing limits or
+upgrading dependencies; added child supervision and durable request accounting.
+169 targeted tests passed3.46s (9 upstream fixture warnings). Approved live
+probe decoded24 windows/12 cases:93,955,576bytes,359GET,2HEAD,75.64s,childexit0.
+No weights/embeddings/fits/B2writes; immutable receipt and docs saved. Do not
+rerun. AOI-mask/normalization/date-support, label diagnosis and evaluation remain.
+
+**10 December 2026 — C2a synthetic tests stopped on native abort.**
+Approved decoder-only implementation reached offline Modal testing, but
+Rasterio/GDAL aborted at rasterio.open in a failure-path test (SIGABRT/134).
+No complete pytest result; live B2 probe not submitted. App explicitly stopped;
+job/reservation and separate observation preserved. No weights/fits/B2 writes.
+Native failure containment/diagnosis is the next gate; C1/P1 remain complete.
+
+**10 December 2026 - approved live P1 metadata preflight COMPLETE:**
+136 targeted wrapper checks passed; live Modal run checked48 pinned sources,
+read196608bytes via48GET/48HEAD,worker24.414s. No pixels/weights/fits/B2writes.
+Create-only3-file source-lock/range-plan/receipt andjob preserved. Follow-up
+saved-metadata review:8tests passed,noB2; full candidate2,034,136,392bytes/7768GET,
+not yet authorized and decodercoverage unproven. Next proposed firstpair
+decoder-only93,955,576bytes/359GET/2HEAD needs testedwrapper+separate approval.
+AOI source, labeldiagnosis and model evaluation remain open;project not complete.
+
+**10 December 2026 - P0 and P1 synthetic safety implementation verified:**
+Fixture corrections closed with97 passing checks; added bounded metadata
+reader/parser and pinned-reference48-source orchestration. Final Modal run
+ap-AfDhJ6AN3Dl1qsnfHhWiPF:125 targeted tests passed0.41s,zero outbound/B2/
+weights/data/fits. All failed/successful attempts retained. Not a full regression
+rerun. P1 live wrapper/approval and real metadata execution remain pending;
+C2 image inference and scientific label/evaluation gates remain uncompleted.
+See docs/clay-real-image-pilot-proposal.md current status and exact scope.
+
+**10December2026 - C1 compatibility COMPLETE:**
+Approved attempt4 verified exact payload/SHA, restricted load, exact410-key
+ignore policy and strict265-key Encoder. Six synthetic L4 forwards passed,
+repeat diff0/single-batch max2.0266e-6; worker84.566s. Immutable receipt/summary
+saved. No B2/project data/fits or Git writes. Real-image/label/accuracy validation
+still open; next scope those pilots before fresh execution approval. No code
+change, last tests731 regression/64 isolated. Preserve populated attempt4.
+
+**10 December2026 - exact AWS CDN fix implemented and tested:**
+Only us.aws.cdn.hf.co added, allowing both observed documented CDN routes.
+731 Modal regression passed, one torch module skipped/two old warnings,35.73s;
+isolated64 checks passed,4.13s,covering torch,zero outbound attempts. Safe
+telemetry/exact410-key policy unchanged. Saved immutable test9/verification;
+fresh attempt4 prepared, no real download/B2/data/GPU forward/fits/Git writes.
+Actual C1 compatibility incomplete; exact new transfer scope awaits approval.
+
+**10December2026 - live GET metadata diagnosis complete:**
+One approved Modal request returned HTTP302 to us.aws.cdn.hf.co; shared guard
+reports host_not_allowed. Official HF docs verify this hostname; current list
+only includes the observed GCP CDN. No follow/body read/weights/GPU/B2/fits or
+code change. Immutable receipt/sidecar/job preserved. Next exact AWS addition
+and Modal tests require approval; full download remains separate.720/53 tests
+unchanged; original attempt3 URL and actual real encoder inference unresolved.
+
+**10December2026 - sanitized diagnostics and ranged-GET probe implemented/tested:**
+14 new checks;720 Modal regression passed (one torch module skipped,two existing
+warnings,35.06s); isolated53 passed,3.96s, covers torch, no network. Guard now
+records exact safe reason/endpoint without signed data; hostlist unchanged.
+Dry-run passed. Live CPU metadata probe awaits approval; no new weights/B2/data/
+GPU inference/fits/Git writes. Prior attempt3's rejected URL remains unknown.
+
+**10December2026 - approved attempt3 stopped at redirect guard:**
+Reported body bytes0/forwards0/B2/project data/fits0; no retry. Exact410-key
+reference/env/L4 prechecks passed. Rejected URL details unknown; cannot assert
+which hostname/URL property triggered the guard. Receipt/job preserved; prior
+attempt2 download/hash/content evidence remains valid. Next improve sanitized
+diagnostics and propose initial-GET metadata check before any more full downloads.
+No code changes; tests unchanged706/45. Real C1 GPU compatibility incomplete.
+
+**10December2026 - exact ignored-key review/implementation complete:**
+Pinned official source supports encoder-only separation. Permission bound to
+exact410 names from attempt-2 hash-pinned receipt; unknown/missing keys still
+stop.706 regression tests passed on Modal (one torch module skipped, two old
+warnings,40.78s); isolated45 checks passed,5.59s, covering torch, no network.
+No new weights/data/B2/forwards/fits/Git writes. Fresh attempt3 proposal ready,
+but another transfer and real six-forward compatibility check need approval.
+
+**10 December 2026 - approved attempt-2 verified checkpoint; review gate reached:**
+Full5,158,764,629bytes and SHA matched. Restricted weights-only load passed;
+265 encoder keys/shapes/dtypes/finite values matched C0. Recorded410 additional
+keys (decoder65/proj2/teacher343); planned empty-unused-permissions gate stopped
+before strict encoder load or inference. Immutable receipt/job preserved.
+No forwards/B2/project data/fits/retries/Git writes. Next exact ignored-key
+scientific/code review and policy proposal, not automatic re-download. Model
+compatibility and accuracy unknown. Tests unchanged705 regression/38 isolated.
+
+**10 December 2026 - exact-CDN fix complete, no weight transfer:**
+Only us.gcp.cdn.hf.co added; 12 new security cases. Modal regression:705 passed,
+one torch module skipped/two existing warnings,31.53s. Isolated suite:38 passed,
+3.87s, covering torch, zero outbound attempts. Saved create-only verification;
+fresh attempt-2 paths prepared. No real weights/B2/data/GPU inference/fits/Git
+writes. Actual compatibility/accuracy unknown; fresh transfer approval needed.
+
+**9 December 2026 - approved HEAD diagnosis completed:**
+One Modal HEAD returned HTTPS us.gcp.cdn.hf.co:443. Official Hugging Face
+model-download docs explicitly list this endpoint; current allowlist omits it.
+Immutable receipt and documentation sidecar saved. No redirect follow, body
+read, weights, GPU, B2, training, code change or Git writes. Proposed next:
+approve exact-host fix and Modal tests; a new weight-transfer approval remains
+separate. Last tests unchanged: 693 regression, prior 26 isolated C1 tests.
+
+**9 December 2026 - redirect diagnostic prepared and verified, not executed live:**
+15 new synthetic cases; Modal full regression 693 passed, one unchanged torch
+module skipped, two existing warnings (44.59s). Dry-run passed without invoking
+network worker. One HEAD-only CPU scope prepared; requires separate approval.
+No real endpoint requests, weights/data/B2/fits, host expansion or Git writes.
+Evidence and exact bounds: docs/clay-checkpoint-compatibility-proposal.md.
+
+**9 December 2026 - approved C1 attempt stopped at redirect guard:**
+Actual L4/driver and environment/schema prechecks passed, but a redirect URL
+failed the explicit HTTPS host allowlist. App ap-V4PWDLxA72x4fMNtft1KTe.
+Zero checkpoint body bytes/forwards/B2/data/fits reported; no retry. Failure
+receipt/job/reservation preserved. Actual rejected host is unknown; metadata
+diagnosis is proposed, not executed. No checkpoint compatibility or predictive
+gain established. Last tests unchanged: 678 regression, 26 targeted on Modal.
+
+**9 December 2026 - C1 executor implemented, transfer NOT executed:**
+26 targeted synthetic tests passed on frozen Clay Modal environment (3.59s),
+full regression 678 passed, one torch module skipped there but tested separately,
+two existing warnings (29.77s). Pinned strict state/transfer/approval guards,
+durable create-only job/receipt and bounded L4 runner implemented. Unknown
+unused prefixes stop before inference. Startup/path/fixture errors documented
+and corrected; failed attempts preserved. Zero real weights/data/B2/fits.
+Next: explicit exact 5,158,764,629-byte scope approval, not training or imagery.
+Evidence: `docs/clay-checkpoint-compatibility-proposal.md` current C1 section.
+
+**9 December 2026 - C0 source environment passed:** 663 Modal regression tests;
+tested isolated Clay source image with synthetic random encoder, finite output
+[1,257,1024], all tokens ordered, no hidden requests or weights/data/B2 access.
+Installed metadata overlay resolution saved separately; reuse tested image ID,
+not raw inventory as pip lock. Real checkpoint/GPU compatibility remains pending.
+See `docs/clay-checkpoint-compatibility-proposal.md`. No training or Git push.
+
+**9 December 2026 - reconciliation increment complete:** 12 new synthetic
+checks, full Modal regression **661 passed**, two existing warnings, 31.05 s.
+Core evidence/label reconciliation preserves unsupported/negative cases and
+rejects changed source endpoints/labels. Real-data diagnosis remains pending.
+Prepared staged C0 environment / C1 checkpoint proposal; no checkpoint download,
+imagery, B2 access, fitting or Git push. Dependency/image lock remains open.
+
+**9 December 2026 - synthetic Clay adapter increment complete:** validator and
+pure NumPy preparation helpers implemented; 18 new synthetic cases, full Modal
+suite **649 passed**, two existing warnings, 39.88 seconds. App
+`ap-mCmUvdeuCq3bDEwmmDnLPi`. No weights, imagery/B2, fitting or overwrite.
+This establishes preprocessing checks only; encoder compatibility, label
+diagnosis and predictive improvement remain unmeasured.
+
+**9 December 2026 - redesign specification increment complete:** exact candidate
+Clay checkpoint/code metadata, bands/normalization, 128-pixel native footprint,
+mask/pooling policy, temporal cutoff, label-diagnosis stages, output schemas and
+remaining execution gates documented in `docs/clay-compatibility-and-label-diagnosis.md`
+and `configs/clay_redesign_spec.yaml`. Documentation/configuration only;
+no scientific computation or tests run. Latest Modal regression remains 631.
+Payload/code compatibility and independent physical validation remain unresolved.
+
+**Latest - spatial uncertainty complete, 8 December 2026:** 631 tests passed;
+2,000 paired bootstrap draws at 2 km and 5 km, saved per-block errors, no B2
+access or fits. AP superiority not established (both intervals include zero);
+recall advantage is scale-sensitive. Phase 8 remains paused. Diagnose temporal
+label-rate shift and feature/label errors next; no new training is authorized
+by these diagnostic results. See `docs/forecast-refinement-contract.md`.
+
+**Latest - frozen benchmark complete, 8 December 2026:** 628 Modal tests passed;
+inference only, no B2 writes, 4,513 rows / 746 positive proxy labels. Trees at
+frozen 0.15: precision 32.09%, recall 23.06%; logistic 30.41% / 19.03%.
+Observed AP gain 0.007547 is not significance-tested. Tree misses 574 positives
+and has worse Brier than the constant reference: no deployment, Phase 8 paused.
+See `docs/forecast-refinement-contract.md`; pending benchmark notes below are
+historical. Next gate: spatial uncertainty and error/temporal-shift diagnosis.
+
+**Latest - 8 December 2026:** bounded proxy development experiment complete on
+Modal: 2 fits, 4,566 training and 4,504 development rows; 627 tests passed.
+Tree AP 0.066702 versus logistic 0.060212, but selected tree cutoff 0.15 yields
+38 TP / 480 FP (7.34% precision, 25.85% recall). Not deployment-ready.
+Selection and estimators saved; benchmark scoring is still pending. No B2
+writes or Git publication. Phase 8 remains paused. Full evidence and caveats:
+[executed comparison](../docs/forecast-refinement-contract.md).
+The checkpoints below are historical.
+
+**Latest, 7 December 2026:** individual-date review completed and documented:
+36 panels inspected, 288 cell-date records, 1,837,790,536 read bytes, 7,019 range
+GETs, 617 tests passed; no B2 writes or fitting. Saved outputs are in
+`results/scientific_design_review/review-1.4.1/`. Scientific label validation
+remains unresolved; training stays paused. See
+[final date-level findings](../docs/sentinel-individual-date-review.md).
+The composite checkpoint below is earlier history.
+
+**Current checkpoint — 7 December 2026:** corrected Modal image review and all
+12 diagnostic panels are complete. **602 tests passed** (two existing warnings);
+all 36 cell-year checks passed. The run read exactly **350,145,520 bytes** in
+1,339 requests, with zero B2 writes or model fits. TIFF-derived allowed-block
+planning and plain-JSON failure handling resolved the earlier execution failure.
+Four reversal cases remain scientifically unresolved; Phase 8 remains paused.
+Earlier failed-run/pending-review statements below are historical, superseded by
+the [completed findings and next scientific gate](../docs/sentinel-image-review-findings.md). No relabelling or Git
+publication occurred.
+
 **Read after [`tracking.md`](tracking.md).** This is the live status table against the 12 phases defined in
 [`../plan.md`](../plan.md). Update the Status / Parts-done / Gate columns as work happens — this table is
 the fastest way for a new session to see exactly where things stand.
 
 Statuses: `Not started` / `In progress` / `Blocked` / `Gate pending` / `Complete`.
 
+Latest patch attempt: 588 tests passed; real run stopped at 256 MiB range ceiling.
+No completed panels or interpretation. Correct compressed-tile sizing and failure
+receipts before retry; no retry has occurred. Metadata completion below is unchanged.
+
+Latest scientific-review step (6 December 2026): approved image-review metadata
+plan complete, 574 tests passed, 3,987,644 bytes read on Modal with no raster reads,
+B2 writes or fits. Twelve diagnostic/comparison cells selected; acquisition date
+sets compared. See `docs/sentinel-image-review-proposal.md`. Next is separately
+bounded raster inspection; Phase 8 remains paused and baseline unchanged.
+
 | Phase | Title | Status | Parts done | Phase Gate confirmed? |
 |---|---|---|---|---|
+| Research C1 | Frozen Clay checkpoint compatibility | Complete: verified real checkpoint,strict load,six L4 synthetic forwards | C0/C1 complete | Engineering gate only; real-image/label/predictive validation unapproved/unresolved |
 | 0 | Project scaffolding & environment | Gate pending | 5/5 | No |
 | 1 | Study boundary & configuration | Complete | 2/2 | **Yes** — boundary visual confirmed by user 2026-10-10 (`phase1_boundary_check.png`); Part 1.2 configs are plain config files with no separate visual gate per plan.md |
 | 2 | B2 inventory, reconciliation & acquisition | Complete | 6/6 | **Yes** — A1–A5 all confirmed 2026-10-10; nothing deleted/overwritten anywhere throughout |
 | 3 | Advanced Sentinel-2 preprocessing | Complete | 8/8 | Yes — user approved review evidence and the affected-index-only outlier exclusion rule on 2026-11-10; originals remain unchanged |
 | 4 | Grid construction & feature aggregation | Complete | 4/4 | Yes — 25,484-row assembled feature table validated under contract 4.4.0 |
 | 5 | Label generation | Complete | 3/3 | **Yes** — 5%/10%/20% sensitivity reviewed; user confirmed 10 percentage points on 2026-11-14 |
-| 6 | Dataset assembly & split | Not started | 0/4 | No |
-| 7 | Baseline model (E1) | Not started | 0/2 | No |
+| 6 | Dataset assembly & split | Complete | 4/4 | Yes — user accepted documented qualifications in the approved Part 7.2 proposal on 2026-12-02 |
+| 7 | Baseline model (E1) | Gate pending | 2/2 | No — technically complete; weak holdout detection and calibration require review |
 | 8 | Multimodal models & ablation (E2–E4) | Not started | 0/3 | No |
 | 9 | Explainability (SHAP) | Not started | 0/3 | No |
 | 10 | 2030 prediction & Infrastructure Pressure Index | Not started | 0/3 | No |
 | 11 | Final report, reproducibility & documentation | Not started | 0/3 | No |
 
 ## Current position (detail)
+
+- **Cell-evidence audit complete (2026-12-06):** 547 Modal tests passed; run
+  `ap-WXZvEkLRhbmQZMJCZr43pG` verified four objects/1,125,075 bytes, zero writes/fits.
+  Receipt 616,854 bytes under audit-1.1.0. The 2022 decline occurs in both modal
+  fraction and built probability; observation counts alone do not explain it.
+  See `docs/sentinel-cell-evidence-audit-proposal.md` for evidence and limitations.
+  Next: bounded stored-image/provenance inspection. Training remains scientifically pending.
+
+- **Latest direction:** user redirected research to stored Sentinel evidence and
+  requested Astra review. `docs/sentinel-research-roadmap.md` orders cell-level
+  probability/support audit, targeted image inspection, forecast-contract review
+  and conditional model comparison. External imagery search deferred. This update
+  is research structure only; no new Modal/B2 run or training.
+
+- **Reference-source discovery (2026-12-03):** official Bhoonidhi/Bhuvan,
+  Airbus, NICFI, Google Earth and Landsat routes reviewed. No exact-AOI scene/date
+  inventory obtained; text browsing cannot operate Bhoonidhi's interactive search,
+  and Airbus archive API needs authenticated access. No Modal/B2/image run.
+  Source gate remains open, not “no imagery exists”; see
+  `docs/reference-imagery-source-discovery.md`. Do not resume training.
+
+- **Scientific review Step 2 design prepared (2026-12-03):** see
+  `docs/reference-label-validation-protocol.md`. Proposed 60-transition probability
+  feasibility pilot plus separate reversal diagnostics; no sample drawn, imagery
+  downloaded, B2 accessed or models fitted. Independent dated reference availability,
+  usage rights and qualified human interpretation remain gates. Phase 8 stays held.
+
+- **Scientific design reopened (2026-12-03), priority before Phase 8:** user rejected
+  treating 0.94% recall as an adequate solution. Approved a staged label/feature/time
+  audit and explicitly approved a 4,773,624-byte read-only transfer for Step 1.
+  Step 1 completed in `ap-NVmI9KuQZszmDjh9WV8uoD`, zero fits/writes, ten objects,
+  4,773,624 bytes. The 56,173-byte receipt preserves baseline identity and reports
+  167 drop/rebound candidates, persistent fixed-cohort rate variation, redundant
+  predictors and the 275-day OSM/March-cutoff mismatch. Regression: 520 passed,
+  one existing warning, 14.40 s. No label/feature/threshold changes. Reference imagery
+  was not inspected; label correctness remains open. Design independent reference
+  validation next, not model comparisons. See `docs/scientific-design-review.md`.
+
+- **Part 7.2 technically complete, gate pending (2026-12-02):** user approved the exact six-fit,
+  seven-object, 16 MiB-capped proposal and Phase 6 qualifications with "approve 7.2".
+  Final Modal regression `ap-ehLERZQR8nDmWLTwqpdPjM`: 503 passed, one existing warning.
+  Preflight `ap-T2MX5gFlWEVer2WkVAHXDY` passed with 756,648 bytes read, no holdout payload,
+  zero fits and zero writes; reconstructed all five frozen buffered folds.
+  Production `ap-rcxkdUeqvdPlKGdEN8TRvi` published seven exact-version-verified objects,
+  441,432 bytes. Review `ap-IwzpfHVfUIAmNve6c72HwK` passed with zero writes/refits/unpickling.
+  Holdout AP 0.2929, ROC 0.7084, F1 0.0184, recall 0.94% (7/746), Brier 0.1450
+  versus constant reference 0.1409. Accuracy 83.44% equals always predicting no growth.
+  No holdout-driven threshold adjustment; no Phase 8 run. Do not retry/refit a reserved run.
+  See `docs/phase-7.2-baseline.md` and `results/phase7/contract-7.2.0/`.
+
+- **Phase 7.1 framework (2026-12-02):** fold-local scaling, strict feature/split guards,
+  temporal evaluation without refitting, training-only reference baselines, per-transition
+  and pooled OOF metrics, calibration diagnostics and exclusive model-bundle saving are
+  implemented. Only synthetic test data are fitted on Modal. The first lint issue was fixed;
+  final run `ap-4pUrBk203amvXSCm7aAjWz` passed 489 tests in 16.70 seconds, with the
+  one existing synthetic all-NaN warning. Part 7.1 is complete, including temporal test coverage.
+  No production training, B2 writes or Git publication occurred in this part.
+  See `docs/phase-7.1-framework.md`.
+
+- **Phase 6 complete; user gate accepted in the Part 7.2 approval (2026-12-02):** reference-epoch leakage checks,
+  temporal split, five contiguous buffered spatial folds and four nested feature sets are published
+  under contract 6.0.0. Each experiment has 9,053 training and 4,504 holdout rows; zero extra
+  feature drops. All 18 new B2 objects (4,552,718 bytes) passed exact-version readback; independent
+  recomputation in `ap-TdS48w1ZQ5grVhMEZwGvej` passed with zero writes. Final Modal suite
+  `ap-cPUbUqdWS48joKQqQu5ltS`: 454 passed, one existing warning. Source-vintage, within-year
+  alignment and inherited cohort qualifications are retained in `docs/phase-6-completion.md`.
+  No training occurred during Phase 6; Part 7.2 later fitted the baseline. The first equal-height spatial partition failed balance checks before
+  publication; training-count-balanced whole-block bands fixed it without relaxing the gates.
 
 - **Infrastructure migration verified 2026-11-04:** project version 0.2.0 uses Modal as the only
   compute/test plane and Backblaze B2 as the only persistent runtime store. Modal Python 3.12.10,
@@ -219,6 +806,10 @@ detail (what broke, what was decided) belongs in [`changelog.md`](changelog.md) 
 | Part | Date completed | Tests passing? | One-line result |
 |---|---|---|---|
 | 5.3 | 2026-11-14 | 436 passed, one existing warning in Modal | Validated 57,339 sensitivity rows at 5%/10%/20%; user confirmed 10 percentage points as primary and closed the Phase 5 gate. |
+| 6.1 | 2026-12-02 | 454 passed, one existing warning in Modal | Explicit predictor allowlists, start-epoch joins and per-feature provenance checks; zero reference-epoch violations. Historical publication-time availability is not established; qualifications retained. |
+| 6.2 | 2026-12-02 | Same final suite; exact-version review passed | 9,053 training and 4,504 temporal-holdout rows per experiment; 2022–2024 stays outside training/CV; no overlapping transition keys. |
+| 6.3 | 2026-12-02 | Same final suite; exact-version review passed | Five contiguous 2 km block folds, training-count-balanced northing bands, 500 m buffer, zero cell overlap; validation-size ratio 1.2212. Initial equal-height rejection documented and fixed without relaxing gates. |
+| 6.4 | 2026-12-02 | Same final suite; independent scientific review passed | E1/E2/E3/E4 have 5/7/11/13 predictors and 13,557 rows each; 18 create-only B2 outputs, 4,552,718 bytes, manifest last. User gate remains pending. |
 | 5.2 | 2026-11-14 | 431 passed, one existing warning in Modal | Published and independently reviewed 19,113 leakage-safe cell-transition rows with auditable exclusions and a separate temporal holdout. |
 | 5.1 | 2026-11-14 | 422 passed, one existing warning in Modal | Four AOI-masked Dynamic World epochs and a hash/version-pinned 25,484-row cell-year evidence table passed final scientific review; all 6,371 cells retained, three zero-pixel boundary slivers explicitly unsupported. |
 | 3.6 | 2026-11-10 | 295 passed, one existing warning in Modal | Published and independently byte/pixel-audited 20 index COGs plus a verified manifest. Finite 2018 extremes and 12 slight 2022 outliers per affected index flagged for scientific review before downstream use. |
@@ -241,3 +832,11 @@ detail (what broke, what was decided) belongs in [`changelog.md`](changelog.md) 
 | 2.5 | 2026-10-10 | 196/196 passing (`pytest tests/`) | `src/acquisition/acquire_large.py`: `check_remaining_large_items()` re-reconciles fresh (not cached from Part 2.2) against the current `configs/data_requirements.yaml` and the real inventory. **Ran for real: still zero missing (tile, epoch) pairs** — nothing to fetch, consistent with Part 2.2. The full stream-through staging/upload/verify/evict flow for large items is deliberately not built speculatively — there's no real missing item to validate it against right now; it gets built if/when one actually appears (e.g. buffer distance increases, or a new epoch is added). `results/phase2/part_2_5_resume_status.md` written. |
 | 2.6 | 2026-10-10 | 196/196 passing (`pytest tests/`) | `src/acquisition/backup.py`: `backup_manifests_to_b2()` mirrors `data/manifests/` to B2 (copy-only) under `configs/b2.yaml`'s newly-set `manifests_backup` prefix (`vizag-geoai/data/manifests/` — didn't exist before, no legacy-naming conflict unlike `processed_backup`, which is still deliberately `null`). Added `Manifest.pending()` (`src/storage/manifest.py`) — returns records not yet in a terminal state, the actual resumable worklist. **Resume drill proven by test, not just asserted**: `test_pending_simulates_a_resume_with_zero_duplicate_work` processes a 2-item worklist, "crashes" one mid-flight, reloads via a brand-new `Manifest` instance on the same file (simulating a Studio restart), and confirms only the interrupted item gets reprocessed — the completed one is never touched again. **Ran for real:** `b2_inventory.jsonl` (632,216 bytes) backed up and confirmed present in B2. `results/phase2/part_2_6_backup_status.md` written. **This was the last part of Phase 2** — all 6 parts done, though the Phase 2 Gate itself still needs the user on Assumption A5 (B2 pricing), per `plan.md`'s explicit gate checklist. |
 | 3.0 | 2026-10-10 | 211/211 passing (`pytest tests/`) | `src/preprocessing/read_strategy.py`: benchmarks strategy (a) fetch-to-staging vs. (b) direct remote windowed read via GDAL's `/vsizip/vsis3/` chain against B2. `parse_curl_verbose_log()` (pure, unit-tested) measures real bytes transferred + request count by parsing libcurl's verbose output captured at the OS stderr-fd level — `read_band_window_remote()` itself isn't unit tested (needs live network/credentials), consistent with the project's established pattern. Refactored `integrity.py`'s private `_RangeReadFile` into a shared public `RangeReadFile` in `src/storage/backends.py` (now used by both Part 2.3 and Part 3.0) and added `list_zip_contents()`. Added `docs.decisions` to `configs/paths.yaml` rather than hardcoding the path. **Ran for real on 2 scenes from T44QQE:** strategy (b) won decisively — 2.8x faster (1.39s vs 3.96s avg), 98.5% less data (8.89 MB vs 606.3 MB avg), zero staging disk vs up to 928 MB. `results/phase3/read_benchmark.md` + `docs/decisions/ADR-001-read-strategy.md` written. **User approved strategy (b) 2026-10-10 — ADR-001 marked Accepted.** 15 new tests, 211/211 total passing. |
+# 14 December: additional offline temporal/target diagnosis complete
+
+Modal sankar132095/main passed saved-evidence checks, no B2/weights/fits/outbound.
+Matched label prevalence 19.62% to 3.35%; fixed 3852-location rates 18.93% to 3.48%.
+Shared 2020 values agree exactly; input mean shifts also measured. Cause of dip
+and independent physical truth remain unresolved. No predictive improvement
+claimed. Details: docs/temporal-target-diagnostic-results.md. All workers complete.
+

@@ -1,0 +1,75 @@
+contract_version: "6.0.0-dataset-assembly-v1"
+expected_cells: 6371
+expected_feature_rows: 25484
+expected_label_rows: 19113
+primary_threshold_pct: 10
+training_pairs: [[2018, 2020], [2020, 2022]]
+holdout_pair: [2022, 2024]
+minimum_holdout_rows: 1000
+minimum_holdout_positives: 100
+maximum_source_bytes: 16777216
+maximum_output_bytes: 67108864
+reservation_name: vizag-phase6-dataset-assembly
+reservation_key: contract-6.0.0
+output_prefix: vizag-geoai/v2/derived/datasets/contract-6.0.0/
+report_prefix: vizag-geoai/v2/results/phase6/contract-6.0.0/
+manifest_key: vizag-geoai/v2/manifests/dataset_assembly_manifest.contract-6.0.0.json
+sources:
+  features:
+    key: vizag-geoai/v2/derived/features/contract-4.4.0/assembled_cell_epoch_features.parquet
+    version_id: 4_z2250dbc1f968e033a7050713_f108f6348ae37ac92_d20261112_m075300_c005_v0501051_t0046_u01794469980024
+    bytes: 3825959
+    sha256: 426a7d21dbb1c33980f31dbf4c7a0d9e1d1d95aa16f5e67a27f72db427a2a9f5
+  feature_manifest:
+    key: vizag-geoai/v2/manifests/feature_assembly_manifest.contract-4.4.0.json
+    version_id: 4_z2250dbc1f968e033a7050713_f101fd9bb56b8be93_d20261112_m075303_c005_v0521006_t0010_u01794469983320
+    bytes: 3150
+    sha256: ffc4005294979eb462286ab1716f7aa82d68681079329116fbece5d2cc2f4b5a
+  labels:
+    key: vizag-geoai/v2/derived/labels/contract-5.2.0/growth_transition_labels.parquet
+    version_id: 4_z2250dbc1f968e033a7050713_f117bd326f2e24573_d20261114_m123957_c005_v0501033_t0003_u01794659997934
+    bytes: 189600
+    sha256: a86ba09786f15870085252d29f3c78d50334dba8f64617b5a95537222f115f45
+  label_manifest:
+    key: vizag-geoai/v2/manifests/growth_transition_manifest.contract-5.2.0.json
+    version_id: 4_z2250dbc1f968e033a7050713_f114c12d15b7b8806_d20261114_m123958_c005_v0501031_t0039_u01794659998444
+    bytes: 5935
+    sha256: d56ee92a88d220ed807ee417c393b2224c5f4f64bcc424fe28784a575975f632
+  grid:
+    key: vizag-geoai/v2/derived/grid/contract-4.1.0/analysis_grid.geojson
+    version_id: 4_z2250dbc1f968e033a7050713_f10475e8a42d77e32_d20261111_m115845_c005_v0501051_t0054_u01794398325165
+    bytes: 2816012
+    sha256: e5739a996f51cabe0edbb976390bd0070cd2e0e333d90b1652847a0b6e4d2f8f
+  osm_manifest:
+    key: vizag-geoai/v2/manifests/osm_history_manifest.contract-4.3.0.json
+    version_id: 4_z2250dbc1f968e033a7050713_f1064eadcbdffdea1_d20261112_m073324_c005_v0501015_t0027_u01794468804688
+    bytes: 11080
+    sha256: e65b1943d788dd110a658cdf6297bbc566e2a90750f826364f55d126d93b8011
+feature_groups:
+  satellite: [ndvi_filtered_mean, ndbi_filtered_mean, ndwi_filtered_mean, mndwi_filtered_mean, bsi_filtered_mean]
+  population: [population_total, population_density_per_km2]
+  accessibility: [road_length_m, road_density_km_per_km2, amenity_count, nearest_amenity_distance_m]
+  terrain: [elevation_mean_m, slope_mean_degrees]
+experiments:
+  E1_satellite_only: [satellite]
+  E2_plus_population: [satellite, population]
+  E3_plus_roads: [satellite, population, accessibility]
+  E4_full: [satellite, population, accessibility, terrain]
+spatial:
+  folds: 5
+  cell_size_m: 500
+  block_sizes_m: [2000, 3000, 4000, 5000]
+  minimum_block_size_m: 2000
+  maximum_block_size_m: 5000
+  buffer_m: 500
+  minimum_validation_rows: 100
+  minimum_validation_positives: 10
+  maximum_fold_size_ratio: 4.0
+  imbalance_warning_fraction: 0.05
+limitations:
+  - "Epoch-level retrospective evaluation, not a historical as-published information backtest."
+  - "WorldPop R2025A is a retrospective release; its historical covariate vintages are not independently proven."
+  - "OSM is dated December 31; satellite and label composites represent January-March. Within-year alignment differs."
+  - "Phase 5 frozen label cohort inherits all-epoch support eligibility; cohort selection is not prospective."
+  - "Static Copernicus GLO-30 is treated as time-invariant terrain, not an epoch-specific built-surface measurement."
+  - "Population-growth columns are excluded: 2018 has no prior interval and zero denominators remain undefined."

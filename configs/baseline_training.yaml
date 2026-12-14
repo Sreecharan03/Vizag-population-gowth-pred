@@ -1,0 +1,41 @@
+contract_version: "7.2.0-E1-logistic-baseline-v1"
+approval:
+  phase6_gate_accepted: true
+  production_training_approved: true
+  approved_by: user
+  approval_text: "approve 7.2"
+  approved_date: "2026-12-02"
+experiment: E1_satellite_only
+expected_training_rows: 9053
+expected_holdout_rows: 4504
+expected_training_positives: 1031
+expected_holdout_positives: 746
+expected_folds: 5
+training_pairs: [[2018, 2020], [2020, 2022]]
+holdout_pair: [2022, 2024]
+predictors: [ndvi_filtered_mean, ndbi_filtered_mean, ndwi_filtered_mean, mndwi_filtered_mean, bsi_filtered_mean]
+maximum_source_bytes: 1001634
+maximum_output_bytes: 16777216
+maximum_manifest_bytes: 262144
+source_manifest:
+  key: vizag-geoai/v2/manifests/dataset_assembly_manifest.contract-6.0.0.json
+  bytes: 38932
+  sha256: b5adc6cc84a1b5507af9e87d794482635bcd66e5e12a8769c0a08ddb4d9baba9
+  version_id: 4_z2250dbc1f968e033a7050713_f105ea3f11ca8cdb0_d20261202_m150653_c005_v0501050_t0011_u01796224013327
+source_names:
+  training: E1_satellite_only/training.parquet
+  holdout: E1_satellite_only/temporal_holdout.parquet
+  memberships: cv_memberships.parquet
+  cells: spatial_cells.parquet
+  spatial_report: spatial_cv_report.json
+  leakage_report: leakage_report.json
+outputs:
+  model.pkl: vizag-geoai/v2/models/contract-7.2.0/E1_logistic_regression/model.pkl
+  training_metadata.json: vizag-geoai/v2/models/contract-7.2.0/E1_logistic_regression/training_metadata.json
+  E1_metrics.json: vizag-geoai/v2/results/phase7/contract-7.2.0/E1_logistic_regression/E1_metrics.json
+  spatial_oof_predictions.parquet: vizag-geoai/v2/results/phase7/contract-7.2.0/E1_logistic_regression/spatial_oof_predictions.parquet
+  temporal_holdout_predictions.parquet: vizag-geoai/v2/results/phase7/contract-7.2.0/E1_logistic_regression/temporal_holdout_predictions.parquet
+  scientific_review.json: vizag-geoai/v2/results/phase7/contract-7.2.0/E1_logistic_regression/scientific_review.json
+manifest_key: vizag-geoai/v2/manifests/baseline_training_manifest.contract-7.2.0.json
+reservation_name: vizag-phase7-baseline-training
+reservation_key: contract-7.2.0

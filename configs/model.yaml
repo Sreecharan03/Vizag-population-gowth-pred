@@ -1,0 +1,17 @@
+contract_version: "7.1.0-training-framework-v1"
+random_seed: 42
+classification_threshold: 0.5
+calibration_bins: 10
+primary_metric: average_precision
+production_training_approved: false
+logistic_regression:
+  C: 1.0
+  solver: lbfgs
+  max_iter: 2000
+  class_weight: null
+evaluation:
+  train_split: training
+  holdout_split: temporal_holdout
+  report_per_transition: true
+  threshold_selection: fixed_before_holdout
+  calibration: diagnostic_only_no_refitting

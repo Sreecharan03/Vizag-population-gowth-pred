@@ -1,0 +1,101 @@
+# Design contract only. No executor may infer approval from this file.
+contract_version: clay-design-1.0.0
+status: specified_execution_blocked
+specification: docs/clay-compatibility-and-label-diagnosis.md
+execution:
+  approved: false
+  runtime: modal
+  python: '3.12'
+  train: false
+  download_weights: false
+  read_b2: false
+  write_b2: false
+  overwrite: false
+checkpoint:
+  repository: made-with-clay/Clay
+  revision: 70200ebcccdf67bf2a0cb9984c77ddee26c10ed2
+  filename: v1.5/clay-v1.5.ckpt
+  published_bytes: 5158764629
+  published_sha256: 21432069250b9b3f9a65ffd0071c5ad56b793247285ab0604edf7f531d4798d0
+  payload_verified: false
+  license: Apache-2.0
+  code_repository: https://github.com/Clay-foundation/model
+  code_revision: f14e698f3c237cabf8d28dec669a362d66625381
+  code_checkpoint_compatibility_verified: false
+  metadata_path: configs/metadata.yaml
+  architecture: clay_mae_large
+  token_patch_size_pixels: 8
+  embedding_dimension_expected: 1024
+  dependency_lock: null
+  pretraining_overlap_with_aoi: unresolved
+inputs:
+  bands: [B02, B03, B04, B08, B11, B12]
+  clay_names: [blue, green, red, nir, swir16, swir22]
+  wavelengths_micrometres: [0.493, 0.560, 0.665, 0.842, 1.610, 2.190]
+  clay_mean_scaled_reflectance: [1105.0, 1355.0, 1552.0, 2743.0, 2388.0, 1835.0]
+  clay_std_scaled_reflectance: [1809.0, 1757.0, 1888.0, 1742.0, 1470.0, 1379.0]
+  stored_units: unit_surface_reflectance
+  scaled_reflectance_multiplier: 10000.0
+  normalization: '(10000 * reflectance - clay_mean) / clay_std'
+  apply_boa_offset_again: false
+  clip: false
+  nodata: -9999.0
+  scl_policy: configs/preprocessing.yaml
+patch:
+  crs: EPSG:32644
+  pixel_size_m: 10
+  cell_size_m: 500
+  tensor_shape_chw: [6, 128, 128]
+  footprint_side_m: 1280
+  cell_centered: true
+  core_slice_start_inclusive: 39
+  core_slice_stop_exclusive: 89
+  context_per_side_m: 390
+  mask_halo_pixels: 2
+  source_read_shape_hw: [132, 132]
+  resample_or_resize: false
+  token_grid_shape_hw: [16, 16]
+  fill_invalid_normalized_value: 0.0
+  mask_as_extra_band: false
+  maximum_invalid_fraction_core: 0.05
+  maximum_invalid_fraction_context: 0.05
+  minimum_accepted_dates: 4
+  threshold_status: proposed_engineering_gate_not_validated
+encoder:
+  mask_ratio: 0.0
+  shuffle: false
+  eval: true
+  gradients: false
+  precision: float32
+  metadata_policy: zero_time_and_latlon_for_first_compatibility_probe
+  gsd_m: 10.0
+  pooling: geometric_core_and_context_token_overlap_weighted_means
+  features_per_date_expected: 2048
+  season_aggregation: unweighted_mean_over_accepted_unique_dates
+temporal:
+  window_start: '01-01T00:00:00Z'
+  window_end_exclusive: '04-01T00:00:00Z'
+  compatibility_epochs: [2020, 2022, 2024]
+  compatible_cases: 12
+  maximum_planned_cell_dates: 288
+  source_selection: existing_review_1_2_0_cases_and_eight_selected_scenes_per_epoch
+  target_fraction_change: 0.10
+  horizon_years: 2
+  physical_ground_truth_validated: false
+outputs:
+  local_root: results/scientific_design_review/clay-design-1.0.0
+  b2_paths: []
+  maximum_combined_bytes: 16777216
+  maximum_receipt_bytes: 2097152
+  create_only: true
+  files: [source-lock.json, patch-qc.parquet, date-embeddings.parquet,
+          cell-epoch-embeddings.parquet, diagnosis-epochs.parquet, diagnosis-cells.parquet,
+          diagnosis-summary.json, receipt.json]
+unresolved:
+  - dependency_lock_and_safe_encoder_only_checkpoint_loading
+  - six_band_subset_and_128_pixel_checkpoint_compatibility
+  - checkpoint_specific_pretraining_dates_and_aoi_overlap
+  - exact_source_versions_and_range_plan_for_larger_footprints
+  - sampling_robustness_and_physical_reference_sources
+  - new_confirmatory_evaluation_and_operating_requirement
+  - exact_transfer_runtime_cost_proposal_and_execution_approval

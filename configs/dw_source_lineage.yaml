@@ -1,0 +1,25 @@
+contract_version: dw-source-acquisition-lineage-1.0.0
+system_time_policy: independent_catalog_season_with_reported_difference
+execution_approved: true
+approval_basis: User requested the remaining steps after the exact 24-source metadata proposal
+project: vizag-geoai-ee-20261112
+collection: COPERNICUS/S2
+maximum_value_attempts: 24
+return_limit: 2
+maximum_response_bytes: 65536
+maximum_output_bytes: 2097152
+maximum_receipt_bytes: 1048576
+properties: [system:index, system:time_start, PRODUCT_ID, GRANULE_ID, DATATAKE_IDENTIFIER, SPACECRAFT_NAME, SENSING_ORBIT_NUMBER, SENSING_ORBIT_DIRECTION, MGRS_TILE, PROCESSING_BASELINE, GENERATION_TIME, CLOUDY_PIXEL_PERCENTAGE]
+optional_identity_properties: [PROCESSING_BASELINE, GENERATION_TIME, CLOUDY_PIXEL_PERCENTAGE]
+runtime: modal
+python: '3.12'
+cpu: 2
+memory_mib: 4096
+timeout_seconds: 600
+retries: 0
+create_only: true
+b2_authorized: false
+pixels_authorized: false
+weights_authorized: false
+fits_authorized: false
+exports_authorized: false
